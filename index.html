@@ -87,7 +87,8 @@ ul.clean li{margin:4px 0}
 .qtext{font-size:18px;font-weight:600;margin:6px 0 14px}
 .arab{font-family:"Scheherazade New",Amiri,serif;direction:rtl;text-align:center;font-size:36px;line-height:2;background:var(--gold2);border-radius:12px;padding:10px 16px;margin:0 0 16px;color:#3d2f0b}
 .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s;color:var(--ink)}
-.opt:hover{border-color:var(--g);background:#FAFDFB}
+@media (hover:hover){.opt:hover{border-color:var(--g);background:#FAFDFB}}
+.opt{-webkit-tap-highlight-color:transparent}
 .opt .L{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mut)}
 .opt.sel{border-color:var(--g);background:var(--g3)}
 .opt.sel .L{background:var(--g);color:#fff;border-color:var(--g)}
@@ -241,7 +242,7 @@ body{background:var(--bg)}
 h1,h2,h3{letter-spacing:-.02em}
 h1{font-weight:800}
 .btn{border-radius:999px;padding:13px 24px;box-shadow:0 6px 16px rgba(1,128,61,.18);transition:transform .15s,box-shadow .15s,background .15s}
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 22px rgba(1,128,61,.24)}
+@media (hover:hover){.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 22px rgba(1,128,61,.24)}}
 .btn.sec,.btn.ghost{box-shadow:none}
 .btn.gold{background:var(--g2);box-shadow:0 6px 16px rgba(13,52,31,.22)}
 .btn.gold:hover:not(:disabled){background:#082519}
@@ -859,16 +860,57 @@ async function kirimHasil() {
   };
   window.__hasil = hasil;
   S.terkirim = null;
-  if (CONFIG.SCRIPT_URL) {
-    app.innerHTML = `<div class="card center"><h2>Mengirim hasil…</h2><p class="mut">Mengunggah rekaman (sekitar ${Math.ceil(JSON.stringify(hasil).length / 1e6)} MB). Mohon tunggu, jangan tutup halaman ini.</p></div>`;
-    try {
-      const res = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "submit", data: hasil }) });
-      const j = await res.json();
-      S.terkirim = !!j.ok; if (!j.ok) S.kirimError = j.error || "Gagal";
-    } catch (e) { S.terkirim = false; S.kirimError = String(e); }
-  }
+  if (CONFIG.SCRIPT_URL) await prosesUnggah(hasil);
   const ringkas = { ...hasil, audio: hasil.audio.map(a => ({ ...a, data: undefined })) };
   ls.set(KEY_DONE, { id: hasil.id, nama: S.bio.nama, waktu: hasil.waktuKirim, skor: h.skor, terkirim: S.terkirim, ringkas });
+  go("finish");
+}
+/* ---------- unggah bertahap (rekaman dipotong kecil-kecil) ---------- */
+const UKURAN_POTONG = 150000; // karakter base64 per kiriman (kelipatan 4)
+async function postGS(obj, coba = 4) {
+  let err = "Gagal";
+  for (let t = 0; t < coba; t++) {
+    try {
+      const r = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify(obj) });
+      const j = await r.json();
+      if (j.ok) return j;
+      err = /PIN/.test(j.error || "") ? "Kiriman tidak diterima server" : (j.error || "Gagal");
+    } catch (e) { err = "Koneksi terputus"; }
+    await new Promise(res => setTimeout(res, 1500 * (t + 1)));
+  }
+  throw new Error(err);
+}
+async function unggahHasil(hasil, progres) {
+  const total = hasil.audio.reduce((t, a) => t + Math.max(1, Math.ceil(a.data.length / UKURAN_POTONG)), 0) + 1;
+  let n = 0; const meta = [];
+  for (let i = 0; i < hasil.audio.length; i++) {
+    const a = hasil.audio[i], parts = Math.max(1, Math.ceil(a.data.length / UKURAN_POTONG));
+    for (let p = 0; p < parts; p++) {
+      progres(n / total, `Mengunggah rekaman ${i + 1} dari ${hasil.audio.length}…`);
+      await postGS({ action: "chunk", id: hasil.id, i, p, data: a.data.slice(p * UKURAN_POTONG, (p + 1) * UKURAN_POTONG) });
+      n++;
+    }
+    const { data, ...m } = a; meta.push({ ...m, parts });
+  }
+  progres(n / total, "Menyimpan hasil tes…");
+  const j = await postGS({ action: "submit", data: { ...hasil, audio: meta } });
+  progres(1, "Selesai");
+  return j;
+}
+async function prosesUnggah(hasil) {
+  app.innerHTML = `<div class="card center"><h2>Mengirim hasil…</h2>
+    <p class="mut" id="uplabel">Menyiapkan…</p>
+    <div class="prog" style="height:10px;margin:14px auto;max-width:420px"><div id="upbar" style="width:0%"></div></div>
+    <p class="small mut">Mohon tunggu dan jangan tutup halaman ini. Biasanya kurang dari 1 menit.</p></div>`;
+  try {
+    await unggahHasil(hasil, (f, label) => { const b = $("#upbar"), l = $("#uplabel"); if (b) b.style.width = Math.round(f * 100) + "%"; if (l) l.textContent = label; });
+    S.terkirim = true; S.kirimError = null;
+  } catch (e) { S.terkirim = false; S.kirimError = e.message || String(e); }
+  const d = ls.get(KEY_DONE); if (d) { d.terkirim = S.terkirim; ls.set(KEY_DONE, d); }
+}
+async function kirimUlang() {
+  if (!window.__hasil) return;
+  await prosesUnggah(window.__hasil);
   go("finish");
 }
 function unduhHasil() {
@@ -878,24 +920,60 @@ function unduhHasil() {
   a.download = `Hasil_${h.biodata.nama.replace(/[^\w]+/g, "_")}_${h.id}.json`;
   document.body.appendChild(a); a.click(); a.remove();
 }
-function waLink(id, nama, skor, file) {
-  if (!CONFIG.WA_HRD) return "";
-  const t = `Assalamu'alaikum, saya ${nama} telah menyelesaikan tes seleksi guru ngaji Taqwa Qur'an.\nID tes: ${id}${CONFIG.TAMPILKAN_SKOR_KE_KANDIDAT ? `\nSkor kuis: ${skor}` : ""}${file ? "\nFile hasil tes saya lampirkan setelah pesan ini." : ""}`;
+function waKonfirmasi(d) {
+  if (!CONFIG.WA_HRD || !d) return "";
+  const b = d.ringkas?.biodata || {};
+  const t = `Assalamu'alaikum, HRD Taqwa Qur'an.\n\nSaya ${b.nama || d.nama} ingin mengonfirmasi bahwa saya sudah menyelesaikan tes online rekrutmen pengajar Taqwa Qur'an.\n\nID tes: ${d.id}\nDomisili: ${b.domisili || "-"}${b.kodepos ? ` (${b.kodepos})` : ""}\n\nMohon info untuk tahap selanjutnya. Jazakumullahu khairan.`;
   return `https://wa.me/${CONFIG.WA_HRD}?text=${encodeURIComponent(t)}`;
 }
+function waFile(d) {
+  if (!CONFIG.WA_HRD || !d) return "";
+  const t = `Assalamu'alaikum, HRD Taqwa Qur'an.\n\nSaya ${d.nama} sudah menyelesaikan tes online rekrutmen pengajar Taqwa Qur'an, tetapi pengiriman otomatis gagal. File hasil tes saya lampirkan setelah pesan ini.\n\nID tes: ${d.id}`;
+  return `https://wa.me/${CONFIG.WA_HRD}?text=${encodeURIComponent(t)}`;
+}
+function tandaiKonfirmasi() {
+  const d = ls.get(KEY_DONE) || {};
+  d.konfirmasi = Date.now(); ls.set(KEY_DONE, d);
+  if (CONFIG.SCRIPT_URL && d.id) {
+    try { fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "konfirmasi", id: d.id }), keepalive: true }).catch(() => {}); } catch (e) {}
+  }
+  setTimeout(() => { const el = $("#konfstatus"); if (el) el.innerHTML = `<div class="notice info small" style="margin:12px 0 0">✓ WhatsApp sudah dibuka. Pastikan pesan konfirmasi benar-benar Anda <b>kirim</b> di WhatsApp. Jika belum terkirim, tekan tombol di atas sekali lagi.</div>`; }, 300);
+}
+function blokKonfirmasi(d) {
+  const wa = waKonfirmasi(d);
+  if (!wa) return "";
+  return `<div style="text-align:left;background:var(--bg);border-radius:16px;padding:18px;margin-top:14px">
+      <h3 style="margin:0 0 6px">Satu langkah terakhir: konfirmasi ke HRD</h3>
+      <p class="small" style="margin:0 0 14px">Tekan tombol di bawah untuk mengirim konfirmasi ke WhatsApp HRD Taqwa Qur'an. Pesannya sudah kami siapkan, Anda tinggal tekan <b>Kirim</b> di WhatsApp.</p>
+      <a class="btn" href="${wa}" target="_blank" rel="noopener" onclick="tandaiKonfirmasi()" style="text-decoration:none;width:100%">Konfirmasi ke WhatsApp HRD</a>
+      <p class="small mut" style="margin:10px 0 0;text-align:center"><i>Pendaftaran Anda baru tercatat lengkap setelah konfirmasi ini dikirim.</i></p>
+      <div id="konfstatus">${d.konfirmasi ? `<div class="notice info small" style="margin:12px 0 0">✓ Anda sudah membuka konfirmasi WhatsApp. Jika pesannya belum terkirim, tekan tombol di atas sekali lagi.</div>` : ""}</div>
+    </div>`;
+}
 function viewFinish() {
-  const d = ls.get(KEY_DONE) || {}, perluFile = !CONFIG.SCRIPT_URL || S.terkirim === false, wa = waLink(d.id, d.nama, d.skor, perluFile);
+  const d = ls.get(KEY_DONE) || {}, perluFile = !CONFIG.SCRIPT_URL || S.terkirim === false;
+  if (S.terkirim === true) {
+    app.innerHTML = `
+  <div class="card center" style="max-width:640px;margin:0 auto">
+    <div class="okcircle">${ICON.ok}</div>
+    <h1>Alhamdulillah, tes Anda sudah terkirim!</h1>
+    <p>Hasil tes dan rekaman bacaan Anda sudah kami terima.<br>ID tes Anda: <b>${esc(d.id)}</b></p>
+    ${blokKonfirmasi(d)}
+    <p class="small mut" style="margin-top:18px">Kandidat yang lolos akan dihubungi melalui WhatsApp untuk <b>interview awal via Zoom</b>, dilanjutkan <b>interview di kantor</b> (termasuk membaca langsung dan praktik mengajar).</p>
+  </div>`;
+    return;
+  }
+  const wa = waFile(d);
   app.innerHTML = `
-  <div class="card center">
+  <div class="card center" style="max-width:640px;margin:0 auto">
     <div class="okcircle">${ICON.ok}</div>
     <h1>Jazakumullahu khairan, ${esc((d.nama || "").split(" ")[0])}</h1>
     <p class="mut">ID tes Anda: <b>${esc(d.id)}</b></p>
-    <p>Hasil tes akan diperiksa tim Taqwa Qur'an. Kandidat yang lolos akan dihubungi melalui WhatsApp untuk <b>interview awal via Zoom</b>, dilanjutkan <b>interview di kantor</b> (termasuk membaca langsung dan praktik mengajar).</p>
-    ${S.terkirim === true ? `<div class="notice info">✓ Hasil tes dan rekaman Anda sudah terkirim. Anda tidak perlu mengirim apa pun lagi.</div>` : ""}
-    ${S.terkirim === false ? `<div class="notice bad">Pengiriman otomatis gagal (${esc(S.kirimError || "")}). Jangan khawatir: unduh file hasil di bawah lalu kirimkan ke WhatsApp HRD.</div>` : ""}
+    ${S.terkirim === false ? `<div class="notice bad">Pengiriman belum berhasil (${esc(S.kirimError || "")}). Pastikan internet stabil, lalu tekan <b>Coba kirim lagi</b>. Jika tetap gagal, unduh file hasil lalu kirimkan ke WhatsApp HRD.</div>
+    ${window.__hasil ? `<div class="row" style="justify-content:center;margin-bottom:10px"><button class="btn gold" onclick="kirimUlang()">↻ Coba kirim lagi</button></div>` : ""}` : ""}
     ${!CONFIG.SCRIPT_URL ? `<div class="notice warn">Langkah terakhir: unduh file hasil tes di bawah, lalu kirimkan file tersebut ke WhatsApp HRD Taqwa Qur'an${CONFIG.WA_HRD ? "" : " sesuai petunjuk lowongan"}.</div>` : ""}
     <div class="row" style="justify-content:center">
-      ${window.__hasil && perluFile ? `<button class="btn" onclick="unduhHasil()">Unduh file hasil tes</button>` : ""}
+      ${window.__hasil && perluFile ? `<button class="btn sec" onclick="unduhHasil()">Unduh file hasil tes</button>` : ""}
       ${wa && perluFile ? `<a class="btn sec" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none">Kirim ke WhatsApp HRD</a>` : ""}
     </div>
     ${window.__hasil && perluFile ? `<p class="small mut" style="margin-top:12px">File tersimpan di folder Download. Di HP, kirim lewat WhatsApp → lampiran → Dokumen.</p>` : ""}
@@ -903,11 +981,12 @@ function viewFinish() {
 }
 function viewSudah(d) {
   app.innerHTML = `
-  <div class="card center">
+  <div class="card center" style="max-width:640px;margin:0 auto">
     <div class="okcircle">${ICON.ok}</div>
     <h2>Anda sudah menyelesaikan tes ini</h2>
     <p class="mut">Atas nama <b>${esc(d.nama)}</b> · ID ${esc(d.id)} · ${fmtTgl(d.waktu)}</p>
-    <p>Tes hanya dapat dikerjakan satu kali. Jika ada kendala, silakan hubungi HRD Taqwa Qur'an.</p>
+    <p>Tes hanya dapat dikerjakan satu kali.</p>
+    ${d.terkirim ? blokKonfirmasi(d) : `<p>Jika ada kendala, silakan hubungi HRD Taqwa Qur'an.</p>`}
   </div>`;
 }
 
@@ -1047,7 +1126,7 @@ function adminList() {
       ${A.hari || A.slot !== "" ? `<span class="small"><b>${rows.length}</b> guru cocok</span>` : ""}
     </div>
     ${rows.length ? `<div class="tblwrap"><table>
-      <thead><tr><th>#</th><th>Nama</th><th>Domisili</th><th class="num">Pengalaman</th><th class="num">Jam/minggu</th><th class="num">Kuis</th><th class="num">Bacaan</th><th class="num">Akhir</th><th>Status</th><th class="num">Pindah tab</th></tr></thead>
+      <thead><tr><th>#</th><th>Nama</th><th>Domisili</th><th class="num">Pengalaman</th><th class="num">Jam/minggu</th><th class="num">Kuis</th><th class="num">Bacaan</th><th class="num">Akhir</th><th>Status</th><th class="num">Pindah tab</th><th>Konfirmasi WA</th></tr></thead>
       <tbody>${rows.map((x, i) => `<tr class="click" onclick="bukaDetail('${x.c.id}')">
         <td class="mut">${i + 1}</td>
         <td><b>${esc(x.c.biodata.nama)}</b><div class="small mut">${esc(x.c.biodata.jk.split(" ")[0])} · ${esc(x.c.biodata.usia)} th${x.c.biodata.kampus ? ` · ${esc(x.c.biodata.kampus)}` : ""}</div></td>
@@ -1059,6 +1138,7 @@ function adminList() {
         <td class="num"><b>${x.s.akhir ?? "–"}</b></td>
         <td><span class="badge ${x.s.cls}">${x.s.st}</span></td>
         <td class="num ${x.c.kuis.pindahTab > 2 ? "" : "mut"}" style="${x.c.kuis.pindahTab > 2 ? "color:var(--red);font-weight:700" : ""}">${x.c.kuis.pindahTab}</td>
+        <td class="small">${x.c.konfirmasi ? `<span style="color:var(--ok);font-weight:700">✓ Sudah</span>` : `<span class="mut">Belum</span>`}</td>
       </tr>`).join("")}</tbody></table></div>`
       : `<p class="mut center" style="padding:30px 0">${all.length ? "Tidak ada kandidat yang cocok dengan filter." : CONFIG.SCRIPT_URL ? "Belum ada data. Tekan “Muat dari Google Sheet”." : "Belum ada data. Tekan “Impor file hasil” lalu pilih file .json yang dikirim kandidat (bisa banyak sekaligus)."}</p>`}
   </div>`;
@@ -1156,6 +1236,7 @@ function adminDetail() {
         <dt>Syahadah</dt><dd>${esc(b.syahadah || "–")}</dd>
         <dt>Mengajar privat</dt><dd>${esc(b.privat)}</dd>
         <dt>Ketersediaan</dt><dd>${jamPerMinggu(b.jadwal)} jam/minggu</dd>
+        <dt>Konfirmasi WA</dt><dd>${c.konfirmasi ? "✓ " + esc(c.konfirmasi) : "Belum"}</dd>
       </dl>
       <div style="margin-top:12px">${b.jadwal ? jadwalRO(b.jadwal) : `<p class="small mut">Tidak ada data jadwal.</p>`}</div>
     </div>
@@ -1300,11 +1381,11 @@ async function simpanNilai() {
   const bd = $("#stbadge"); if (bd) { bd.className = "badge " + s.cls; bd.textContent = s.st; }
 }
 function eksporCSV() {
-  const head = ["ID","Waktu Kirim","Nama","Jenis Kelamin","Usia","WhatsApp","Email","Domisili","Kode Pos","Status Pendidikan","Jenjang","Kampus/Sekolah","Jurusan","Semester/Tahun Lulus","Pesantren/Tahfidz","Kendaraan","Pengalaman (th)","Metode","Hafalan (juz)","Syahadah","Mengajar Privat","Jam/Minggu","Jadwal Ketersediaan","Skor Kuis","Benar","Jumlah Soal","Dasar","Menengah","Lanjut","Pindah Tab","Bacaan",...RUBRIK.map(r => "Rubrik " + r.n),"Nilai Bacaan","Nilai Akhir","Status","Penilai","Catatan"];
+  const head = ["ID","Waktu Kirim","Nama","Jenis Kelamin","Usia","WhatsApp","Email","Domisili","Kode Pos","Status Pendidikan","Jenjang","Kampus/Sekolah","Jurusan","Semester/Tahun Lulus","Pesantren/Tahfidz","Kendaraan","Pengalaman (th)","Metode","Hafalan (juz)","Syahadah","Mengajar Privat","Jam/Minggu","Jadwal Ketersediaan","Skor Kuis","Benar","Jumlah Soal","Dasar","Menengah","Lanjut","Pindah Tab","Bacaan",...RUBRIK.map(r => "Rubrik " + r.n),"Nilai Bacaan","Nilai Akhir","Status","Penilai","Catatan","Konfirmasi WA"];
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const rows = Object.values(A.data.cands).map(c => {
     const b = c.biodata, h = hitungKuis(c.kuis), s = statusOf(c), p = c.penilaian || {};
-    return [c.id, fmtTgl(c.waktuKirim), b.nama, b.jk, b.usia, b.wa, b.email, b.domisili, b.kodepos, b.statusPend, b.pendidikan, b.kampus, b.jurusan, b.tahun, b.pesantren, b.kendaraan, b.pengalaman, (b.metode || []).join(", "), b.hafalan, b.syahadah, b.privat, jamPerMinggu(b.jadwal), ringkasJadwal(b.jadwal), h.skor, h.benar, h.jumlah, ...LEVEL.map(l => h.perLevel[l] ? h.perLevel[l].b + "/" + h.perLevel[l].n : ""), c.kuis.pindahTab, (c.audio || []).map(a => a.judul).join(" | "), ...RUBRIK.map(r => p.rubrik?.[r.k] ?? ""), s.bac ?? "", s.akhir ?? "", s.st, p.penilai, p.catatan].map(q).join(",");
+    return [c.id, fmtTgl(c.waktuKirim), b.nama, b.jk, b.usia, b.wa, b.email, b.domisili, b.kodepos, b.statusPend, b.pendidikan, b.kampus, b.jurusan, b.tahun, b.pesantren, b.kendaraan, b.pengalaman, (b.metode || []).join(", "), b.hafalan, b.syahadah, b.privat, jamPerMinggu(b.jadwal), ringkasJadwal(b.jadwal), h.skor, h.benar, h.jumlah, ...LEVEL.map(l => h.perLevel[l] ? h.perLevel[l].b + "/" + h.perLevel[l].n : ""), c.kuis.pindahTab, (c.audio || []).map(a => a.judul).join(" | "), ...RUBRIK.map(r => p.rubrik?.[r.k] ?? ""), s.bac ?? "", s.akhir ?? "", s.st, p.penilai, p.catatan, c.konfirmasi || ""].map(q).join(",");
   });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + [head.map(q).join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8" }));
