@@ -859,6 +859,7 @@ async function kirimHasil() {
     audio
   };
   window.__hasil = hasil;
+  await simpanCadangan(hasil);
   S.terkirim = null;
   if (CONFIG.SCRIPT_URL) await prosesUnggah(hasil);
   const ringkas = { ...hasil, audio: hasil.audio.map(a => ({ ...a, data: undefined })) };
@@ -905,13 +906,14 @@ async function prosesUnggah(hasil) {
   try {
     await unggahHasil(hasil, (f, label) => { const b = $("#upbar"), l = $("#uplabel"); if (b) b.style.width = Math.round(f * 100) + "%"; if (l) l.textContent = label; });
     S.terkirim = true; S.kirimError = null;
+    hapusCadangan();
   } catch (e) { S.terkirim = false; S.kirimError = e.message || String(e); }
   const d = ls.get(KEY_DONE); if (d) { d.terkirim = S.terkirim; ls.set(KEY_DONE, d); }
 }
 async function kirimUlang() {
   if (!window.__hasil) return;
   await prosesUnggah(window.__hasil);
-  go("finish");
+  S.stage = "finish"; save(); render(); window.scrollTo(0, 0);
 }
 function unduhHasil() {
   const h = window.__hasil; if (!h) return;
@@ -926,9 +928,11 @@ function waKonfirmasi(d) {
   const t = `Assalamu'alaikum, HRD Taqwa Qur'an.\n\nSaya ${b.nama || d.nama} ingin mengonfirmasi bahwa saya sudah menyelesaikan tes online rekrutmen pengajar Taqwa Qur'an.\n\nID tes: ${d.id}\nDomisili: ${b.domisili || "-"}${b.kodepos ? ` (${b.kodepos})` : ""}\n\nMohon info untuk tahap selanjutnya. Jazakumullahu khairan.`;
   return `https://wa.me/${CONFIG.WA_HRD}?text=${encodeURIComponent(t)}`;
 }
-function waFile(d) {
+function waFile(d, adaFile) {
   if (!CONFIG.WA_HRD || !d) return "";
-  const t = `Assalamu'alaikum, HRD Taqwa Qur'an.\n\nSaya ${d.nama} sudah menyelesaikan tes online rekrutmen pengajar Taqwa Qur'an, tetapi pengiriman otomatis gagal. File hasil tes saya lampirkan setelah pesan ini.\n\nID tes: ${d.id}`;
+  const t = adaFile
+    ? `Assalamu'alaikum, HRD Taqwa Qur'an.\n\nSaya ${d.nama} sudah menyelesaikan tes online rekrutmen pengajar Taqwa Qur'an, tetapi pengiriman otomatis gagal. File hasil tes saya lampirkan setelah pesan ini.\n\nID tes: ${d.id}`
+    : `Assalamu'alaikum, HRD Taqwa Qur'an.\n\nSaya ${d.nama} sudah menyelesaikan tes online rekrutmen pengajar Taqwa Qur'an, tetapi hasilnya gagal terkirim dan tidak dapat diunduh. Mohon arahan apakah saya perlu mengulang tes.\n\nID tes: ${d.id}`;
   return `https://wa.me/${CONFIG.WA_HRD}?text=${encodeURIComponent(t)}`;
 }
 function tandaiKonfirmasi() {
@@ -951,7 +955,9 @@ function blokKonfirmasi(d) {
     </div>`;
 }
 function viewFinish() {
-  const d = ls.get(KEY_DONE) || {}, perluFile = !CONFIG.SCRIPT_URL || S.terkirim === false;
+  const d = ls.get(KEY_DONE) || {};
+  if (S.terkirim == null && d.terkirim != null) S.terkirim = d.terkirim;
+  const perluFile = !CONFIG.SCRIPT_URL || S.terkirim === false;
   if (S.terkirim === true) {
     app.innerHTML = `
   <div class="card center" style="max-width:640px;margin:0 auto">
@@ -963,13 +969,16 @@ function viewFinish() {
   </div>`;
     return;
   }
-  const wa = waFile(d);
+  if (perluFile && !window.__hasil) muatCadangan();
+  const adaFile = !!window.__hasil, wa = waFile(d, adaFile);
   app.innerHTML = `
   <div class="card center" style="max-width:640px;margin:0 auto">
     <div class="okcircle">${ICON.ok}</div>
     <h1>Jazakumullahu khairan, ${esc((d.nama || "").split(" ")[0])}</h1>
     <p class="mut">ID tes Anda: <b>${esc(d.id)}</b></p>
-    ${S.terkirim === false ? `<div class="notice bad">Pengiriman belum berhasil (${esc(S.kirimError || "")}). Pastikan internet stabil, lalu tekan <b>Coba kirim lagi</b>. Jika tetap gagal, unduh file hasil lalu kirimkan ke WhatsApp HRD.</div>
+    ${S.terkirim === false ? `${adaFile
+      ? `<div class="notice bad">Pengiriman belum berhasil${S.kirimError ? ` (${esc(S.kirimError)})` : ""}. Pastikan internet stabil, lalu tekan <b>Coba kirim lagi</b>. Jika tetap gagal, unduh file hasil lalu kirimkan ke WhatsApp HRD.</div>`
+      : `<div class="notice bad">Pengiriman belum berhasil dan data rekaman tidak lagi tersimpan di perangkat ini. Silakan hubungi HRD Taqwa Qur'an lewat tombol di bawah untuk arahan selanjutnya.</div>`}
     ${window.__hasil ? `<div class="row" style="justify-content:center;margin-bottom:10px"><button class="btn gold" onclick="kirimUlang()">↻ Coba kirim lagi</button></div>` : ""}` : ""}
     ${!CONFIG.SCRIPT_URL ? `<div class="notice warn">Langkah terakhir: unduh file hasil tes di bawah, lalu kirimkan file tersebut ke WhatsApp HRD Taqwa Qur'an${CONFIG.WA_HRD ? "" : " sesuai petunjuk lowongan"}.</div>` : ""}
     <div class="row" style="justify-content:center">
@@ -980,6 +989,7 @@ function viewFinish() {
   </div>`;
 }
 function viewSudah(d) {
+  if (CONFIG.SCRIPT_URL && d.terkirim === false) { S.terkirim = false; return viewFinish(); }
   app.innerHTML = `
   <div class="card center" style="max-width:640px;margin:0 auto">
     <div class="okcircle">${ICON.ok}</div>
@@ -1018,8 +1028,21 @@ const idb = {
   db: null,
   open() { return this.db ? Promise.resolve() : new Promise((res, rej) => { const r = indexedDB.open("tq_admin", 1); r.onupgradeneeded = () => r.result.createObjectStore("audio"); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
   async put(k, v) { await this.open(); return new Promise((res, rej) => { const t = this.db.transaction("audio", "readwrite"); t.objectStore("audio").put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
-  async get(k) { await this.open(); return new Promise((res, rej) => { const r = this.db.transaction("audio").objectStore("audio").get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+  async get(k) { await this.open(); return new Promise((res, rej) => { const r = this.db.transaction("audio").objectStore("audio").get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async del(k) { await this.open(); return new Promise((res, rej) => { const t = this.db.transaction("audio", "readwrite"); t.objectStore("audio").delete(k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
 };
+const KEY_CADANGAN = "kandidat_hasil";
+async function simpanCadangan(h) { try { await idb.put(KEY_CADANGAN, h); } catch (e) {} }
+async function hapusCadangan() { try { await idb.del(KEY_CADANGAN); } catch (e) {} }
+let cadanganDicek = false;
+async function muatCadangan() {
+  if (window.__hasil || cadanganDicek) return;
+  cadanganDicek = true;
+  try {
+    const h = await idb.get(KEY_CADANGAN), d = ls.get(KEY_DONE);
+    if (h && d && h.id === d.id) { window.__hasil = h; render(); }
+  } catch (e) {}
+}
 const b64ToBlob = (b64, mime) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: mime }); };
 
 function nilaiBacaan(rub) {
