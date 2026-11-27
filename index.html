@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taqwa Quran Teacher Recruitment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#01803D; --g2:#0D341F; --g3:#E8F6EE; --brand:#019C4E; --brandred:#DD4748;
+  --gold:#E8892B; --gold2:#FFF3E3;
+  --bg:#F5F8F6; --card:#FFFFFF; --ink:#14201A; --mut:#5F6B65; --line:#E3EAE6;
+  --red:#C2362F; --red2:#FDECEA; --amber:#A65A06; --amber2:#FFF6E9; --ok:#01803D;
+  --r:20px; --sh:0 1px 2px rgba(13,52,31,.04),0 8px 30px rgba(13,52,31,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:20;background:#fff;color:var(--ink);border-bottom:3px solid var(--brand);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.brand .logo{height:54px;width:auto;display:block}
+.brand .sep{width:1px;height:30px;background:var(--line)}
+.brand small{display:block;font-weight:700;font-size:14px;color:var(--g2)}
+#timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;background:var(--g3);color:var(--g);padding:6px 12px;border-radius:999px;display:none}
+#timer.warn{background:var(--gold);color:#fff}
+#timer.crit{color:#fff}
+#timer.crit{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+main{max-width:880px;margin:0 auto;padding:24px 16px 60px}
+main.wide{max-width:1180px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px;margin-bottom:16px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--g2) 100%);color:#fff;border:none;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.06)}
+.hero .bismillah{font-family:Amiri,serif;font-size:30px;text-align:center;margin-bottom:14px;opacity:.95}
+.hero p{opacity:.9}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.step{background:var(--g3);border-radius:12px;padding:14px}
+.step b{display:flex;align-items:center;gap:8px;color:var(--g)}
+.step .n{width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px}
+.step span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin:4px 0}
+.btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:12px 20px;background:var(--g);color:#fff;transition:.15s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{background:var(--g2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.sec:hover{background:var(--g3)}
+.btn.gold{background:var(--gold)}
+.btn.red{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--mut);padding:8px 12px}
+.btn.sm{padding:8px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.row.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field label .req{color:var(--red)}
+.field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=number],.field select,.field textarea,input.inp,textarea.inp{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus,.inp:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px var(--g3)}
+.field.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;user-select:none;background:#fff}
+.chip input{accent-color:var(--g)}
+.chip:has(input:checked){border-color:var(--g);background:var(--g3)}
+.err{color:var(--red);font-size:13px;margin-top:4px;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:var(--red)}
+.notice{border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:14px}
+.notice.info{background:var(--g3);color:var(--g2)}
+.notice.warn{background:var(--amber2);color:var(--amber)}
+.notice.bad{background:var(--red2);color:var(--red)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.check input{margin-top:4px;accent-color:var(--g);width:18px;height:18px}
+/* quiz */
+.qwrap{display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:start}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.qnum{font-weight:800;color:var(--g)}
+.tag{font-size:12px;font-weight:600;background:var(--gold2);color:var(--amber);padding:3px 10px;border-radius:999px}
+.qtext{font-size:18px;font-weight:600;margin:6px 0 14px}
+.arab{font-family:"Scheherazade New",Amiri,serif;direction:rtl;text-align:center;font-size:36px;line-height:2;background:var(--gold2);border-radius:12px;padding:10px 16px;margin:0 0 16px;color:#3d2f0b}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s;color:var(--ink)}
+.opt:hover{border-color:var(--g);background:#FAFDFB}
+.opt .L{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mut)}
+.opt.sel{border-color:var(--g);background:var(--g3)}
+.opt.sel .L{background:var(--g);color:#fff;border-color:var(--g)}
+.opt .t{unicode-bidi:plaintext}
+.opt .t.ar{font-family:"Scheherazade New",Amiri,serif;font-size:24px;direction:rtl}
+.nav{position:sticky;top:76px}
+.ngrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 14px}
+.nb{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:7px 0;cursor:pointer;color:var(--mut)}
+.nb.ans{background:var(--g);border-color:var(--g);color:#fff}
+.nb.flag{background:var(--gold);border-color:var(--gold);color:#fff}
+.nb.cur{outline:3px solid #9cc9b8;outline-offset:1px}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--line)}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog>div{height:100%;background:var(--g);transition:width .3s}
+/* record */
+.rec{border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.rec.done{border-color:var(--g);background:#FAFDFB}
+.rec h3{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.recbtn{width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(179,38,30,.3);flex:none}
+.recbtn.stop{background:var(--ink)}
+.recbtn svg{width:26px;height:26px}
+.meter{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden;min-width:120px}
+.meter>div{height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gold));transition:width .08s}
+.rtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;min-width:70px}
+audio{width:100%;margin-top:10px}
+.score-big{font-size:56px;font-weight:800;color:var(--g);line-height:1}
+.center{text-align:center}
+.okcircle{width:72px;height:72px;border-radius:50%;background:var(--g3);color:var(--g);display:grid;place-items:center;margin:0 auto 14px}
+.okcircle svg{width:38px;height:38px}
+#modal{position:fixed;inset:0;background:rgba(15,30,24,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+#modal.on{display:flex}
+#modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#modal .msg{white-space:pre-line;margin-bottom:18px;font-size:15px}
+
+.mushaf{font-family:"Scheherazade New","LPMQ IsepMisbah",Amiri,serif;direction:rtl;text-align:justify;text-align-last:center;line-height:2.25;font-size:var(--fs,30px);background:#FFFDF6;border:1px solid #EFE3C2;border-radius:12px;padding:14px 18px;color:#1d1608;margin:12px 0;word-spacing:2px}
+.mushaf .no{font-size:.72em;color:var(--gold);margin:0 .2em;white-space:nowrap}
+.fsbtn{display:inline-flex;gap:6px;align-items:center}
+.fsbtn button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:8px;width:38px;height:34px;cursor:pointer}
+.prep{display:flex;align-items:center;gap:14px;background:var(--g3);border-radius:12px;padding:12px 14px}
+.prep .cd{font-size:34px;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+.recbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.1);padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:30}
+.recbar .lbl{font-size:12px;color:var(--red);font-weight:700;display:flex;align-items:center;gap:6px}
+.recbar .lbl::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1s infinite}
+.locked{opacity:.55}
+.kel{font-size:12px;font-weight:700;color:var(--amber);background:var(--gold2);padding:3px 10px;border-radius:999px}
+body.recording main{padding-bottom:120px}
+
+.jadwal{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:13px}
+.jadwal th{background:none;position:static;text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink);padding:4px 0;text-align:center;border:none;cursor:pointer;user-select:none}
+.jadwal th.jam{width:86px;text-align:left;font-weight:600;color:var(--mut)}
+.jadwal td{padding:0;border:none}
+.jadwal td button{width:100%;height:38px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:16px;color:#fff}
+.jadwal td button.on{background:var(--g);border-color:var(--g)}
+.jadwal.ro td div{height:22px;border-radius:5px;background:#EEEBE3}
+.jadwal.ro td div.on{background:var(--g)}
+.jadwal.ro th.jam{width:80px;font-size:11px}
+@media (max-width:760px){
+  .brand .logo{height:42px}
+  .brand small{font-size:12px}.jadwal th.jam{width:46px;font-size:11px}.jadwal th{font-size:11px}.jadwal td button{height:34px}}
+
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 8px}
+.ct{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.ct b.tt{color:var(--ink);font-size:13px}
+.ct.berat b.tt{color:var(--red)}
+.stp{display:flex;align-items:center;gap:8px}
+.stp button{font:inherit;font-weight:800;border-radius:8px;cursor:pointer;height:36px}
+.stp .mn{width:36px;border:1.5px solid var(--line);background:#fff;color:var(--mut)}
+.stp .pl{flex:1;border:none;background:var(--g);color:#fff}
+.ct.berat .stp .pl{background:var(--red)}
+.stp .nn{font-size:20px;font-weight:800;min-width:26px;text-align:center;color:var(--ink)}
+.saran{font-size:12px;color:var(--mut);margin-bottom:6px}
+.saran b{color:var(--ink)}
+.scale.s3{grid-template-columns:repeat(3,1fr)}
+.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.lvl div{background:var(--g3);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut)}
+.lvl b{display:block;font-size:18px;color:var(--g)}
+.hidekuis{background:repeating-linear-gradient(45deg,#F5F3EC,#F5F3EC 10px,#EFECE3 10px,#EFECE3 20px);border-radius:12px;padding:18px;text-align:center}
+.guide h3{margin-top:18px}
+.guide ol,.guide ul{padding-left:20px}
+.guide li{margin:6px 0}
+@media (max-width:760px){.cnt{grid-template-columns:1fr}.twocol>.audiocol{order:-1}}
+
+.dengar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--g3);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.dengar .info{font-size:13px;color:var(--g2)}
+.dengar .btn{padding:10px 16px}
+.arab.tanda{background:#FFF7DD;border:2px dashed var(--gold)}
+footer{text-align:center;padding:20px;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+/* admin */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;color:var(--g)}
+.stat span{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);background:#FBFAF6;position:sticky;top:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#FAFDFB}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-top{background:#D7F0E2;color:#11603A}
+.b-ok{background:var(--g3);color:var(--g)}
+.b-mid{background:var(--amber2);color:var(--amber)}
+.b-no{background:var(--red2);color:var(--red)}
+.b-wait{background:#ECEAE4;color:#5d5a52}
+.tblwrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;font-size:14px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0;font-weight:600}
+.bar{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.bar .track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .track>div{height:100%;background:var(--g)}
+.bar .track>div.lo{background:var(--red)}
+.bar .track>div.md{background:var(--gold)}
+.rub{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rub .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rub .hd b{font-size:15px}
+.rub .hd span{font-size:12px;color:var(--mut);white-space:nowrap}
+.rub p{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{font:inherit;font-size:12px;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:7px 2px;cursor:pointer;line-height:1.2}
+.scale button b{display:block;font-size:16px}
+.scale button.on{background:var(--g);border-color:var(--g);color:#fff}
+.wrongs{font-size:14px}
+.wrongs li{margin-bottom:8px}
+.wrongs .ar{font-family:"Scheherazade New",Amiri,serif;font-size:20px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.sticky{position:sticky;top:76px}
+.hide{display:none!important}
+@media (max-width:760px){
+  .steps,.grid2,.twocol{grid-template-columns:1fr}
+  .qwrap{grid-template-columns:1fr}
+  .nav{position:static}
+  .ngrid{grid-template-columns:repeat(10,1fr)}
+  .stats{grid-template-columns:1fr 1fr}
+  .kv{grid-template-columns:1fr}
+  .arab{font-size:30px}
+  .card{padding:18px}
+  h1{font-size:22px}
+  .sticky{position:static}
+}
+
+/* ===== Tema modern Taqwa ===== */
+body{background:var(--bg)}
+.top{border-bottom:1px solid var(--line);box-shadow:0 2px 20px rgba(13,52,31,.05)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--brand) 0 70%,var(--g2) 70% 85%,var(--brandred) 85%)}
+.brand small{background:var(--g3);color:var(--g);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.brand .sep{display:none}
+.card{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+h1,h2,h3{letter-spacing:-.02em}
+h1{font-weight:800}
+.btn{border-radius:999px;padding:13px 24px;box-shadow:0 6px 16px rgba(1,128,61,.18);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 22px rgba(1,128,61,.24)}
+.btn.sec,.btn.ghost{box-shadow:none}
+.btn.gold{background:var(--g2);box-shadow:0 6px 16px rgba(13,52,31,.22)}
+.btn.gold:hover:not(:disabled){background:#082519}
+.btn.sm{padding:9px 16px}
+.field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=number],.field select,.field textarea,input.inp,textarea.inp{border-radius:12px;background:#FBFDFC}
+.chip{border-radius:999px;padding:8px 14px}
+.notice{border-radius:14px}
+/* hero */
+.hero2{position:relative;overflow:hidden;border-radius:28px;padding:34px 32px 30px;margin-bottom:16px;color:#fff;
+  background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 38%),linear-gradient(135deg,#02A955 0%,#01803D 60%,#016A33 100%)}
+.hero2::before{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero2::after{content:"";position:absolute;right:60px;top:-50px;width:140px;height:140px;border-radius:50%;border:22px solid rgba(255,255,255,.07)}
+.hero2 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:16px}
+.dots{display:inline-flex;gap:4px}.dots i{width:8px;height:8px;border-radius:2px;display:block}.dots i:first-child{background:var(--g2)}.dots i:last-child{background:var(--brandred)}
+.hero2 h1{font-size:32px;line-height:1.2;margin:0 0 10px;max-width:560px;position:relative}
+.hero2 p{opacity:.92;max-width:620px;position:relative;margin:0}
+.hero2 .bism{font-family:"Scheherazade New",serif;font-size:24px;opacity:.85;margin-bottom:6px;position:relative}
+.gratis{flex:1;min-width:240px;max-width:520px;background:var(--g3);color:var(--g2);border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.45}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
+.flow span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+.flow span.on{background:#fff;color:var(--g)}
+/* steps */
+.steps{gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{color:var(--ink)}
+.step .n{background:var(--g3);color:var(--g);width:30px;height:30px;font-size:14px}
+ul.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ul.check li{position:relative;background:var(--bg);border-radius:14px;padding:12px 14px 12px 46px;font-size:14px}
+ul.check li::before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+/* quiz */
+.arab{background:var(--g3);color:var(--g2);border-radius:16px}
+.arab.tanda{background:#fff;border:2px dashed var(--brand)}
+.opt{border-radius:14px;padding:14px 16px}
+.opt .L{border-radius:10px}
+.opt.sel .L{background:var(--brand);border-color:var(--brand)}
+.tag{background:var(--g3);color:var(--g)}
+.nb{border-radius:10px}
+.nb.ans{background:var(--brand);border-color:var(--brand)}
+.prog{height:6px}
+.prog>div{background:linear-gradient(90deg,var(--brand),#36C57A)}
+.mushaf{background:#FAFDFB;border-color:var(--line);border-radius:16px;color:var(--g2)}
+.mushaf .no{color:var(--brand)}
+.kel{background:var(--g3);color:var(--g)}
+.okcircle{background:var(--g3);color:var(--brand)}
+.score-big{color:var(--brand)}
+#timer{border-radius:999px}
+.stat{border-radius:16px}
+.stat b{color:var(--g2)}
+@media (max-width:760px){.qwrap .row.between{flex-wrap:nowrap}.qwrap .row.between .btn{flex:1;padding:12px 10px;font-size:15px}.brand small{display:none}#timer{white-space:nowrap;font-size:16px}.top{padding:8px 14px}.hero2{padding:26px 22px;border-radius:22px}.hero2 h1{font-size:25px}ul.check{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" alt="Taqwa Qur'an Learning Center" src="data:image/png;base64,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"><span class="sep"></span><small id="subtitle">Taqwa Quran Teacher Recruitment</small></div>
+  <div id="timer">00:00</div>
+</header>
+<main id="app"></main>
+<div id="modal"><div class="box"><div class="msg" id="mmsg"></div><div class="row end" id="mbtn"></div></div></div>
+<footer id="foot">© Taqwa Qur'an Learning Center · <a href="#admin">Masuk Penilai</a></footer>
+
+<script>
+/* =====================================================================
+   PENGATURAN — Bapak cukup mengubah bagian ini
+   ===================================================================== */
+const CONFIG = {
+  KOMPOSISI: { Dasar: 15, Menengah: 10, Lanjut: 5, Dengar: 5 },   // jumlah soal per level (bank: 135 soal)
+  // Uji pendengaran: murattal per ayat dari everyayah.com (sumber kedua dipakai bila yang pertama gagal)
+  AUDIO_QARI: ["https://everyayah.com/data/Husary_128kbps/", "https://everyayah.com/data/Alafasy_128kbps/"],
+  MAKS_PUTAR: 3,            // berapa kali satu rekaman soal boleh diputar
+  DETIK_PER_SOAL: 60,       // 60 detik per soal → 30 soal = 30 menit, 60 soal = 60 menit
+  TAMPILKAN_SKOR_KE_KANDIDAT: true,
+
+  // Rekaman bacaan: setiap kandidat mendapat 1 bacaan acak dari tiap kelompok.
+  // s = nomor surah, a = ayat awal, b = ayat akhir, fokus = catatan untuk penilai (tidak tampil ke kandidat)
+  BACAAN_KELOMPOK: [
+    { nama: "Juz 'Amma", pilihan: [
+      { nama: "An-Naba'",  s: 78, a: 1, b: 11 },
+      { nama: "Al-'Alaq",  s: 96, a: 1, b: 8 },
+      { nama: "Al-A'la",   s: 87, a: 1, b: 10 },
+      { nama: "At-Takwir", s: 81, a: 1, b: 10 }
+    ]},
+    { nama: "Ayat umum", pilihan: [
+      { nama: "Al-Baqarah", s: 2, a: 1, b: 5 },
+      { nama: "Al-Baqarah (Ayat Kursi)", s: 2, a: 255, b: 255 },
+      { nama: "Ali 'Imran", s: 3, a: 190, b: 191 },
+      { nama: "Al-Mulk",    s: 67, a: 1, b: 4 }
+    ]},
+    { nama: "Bacaan gharib", pilihan: [
+      { nama: "Al-Kahfi",    s: 18, a: 1,  b: 2,  fokus: "Saktah pada عِوَجًا sebelum قَيِّمًا" },
+      { nama: "Hud",         s: 11, a: 41, b: 42, fokus: "Imalah pada مَجْرٰ۪ىهَا" },
+      { nama: "Yusuf",       s: 12, a: 11, b: 12, fokus: "Isymam pada لَا تَأْمَنَّا" },
+      { nama: "Al-Hujurat",  s: 49, a: 11, b: 11, fokus: "Naql pada بِئْسَ الِاسْمُ" }
+    ]}
+  ],
+  DETIK_PERSIAPAN: 45,      // waktu membaca dalam hati sebelum rekaman otomatis dimulai
+  MAKS_DETIK_REKAM: 180,    // batas satu rekaman (3 menit)
+  MAKS_ULANG_REKAM: 2,      // berapa kali kandidat boleh mengulang rekaman
+  BATAS_KUIS_DINILAI: 75,   // skor kuis minimal untuk lolos (75 = minimal 23 dari 30 soal benar)
+
+  // Jadwal ketersediaan guru. Hari Minggu libur, jadi tidak ditampilkan.
+  HARI: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
+  SLOT: ["07.00–09.00", "09.00–11.00", "11.00–13.00", "13.00–15.00", "15.00–17.00", "17.00–19.00", "19.00–21.00"],
+  JAM_PER_SLOT: 2,
+
+  BOBOT_KUIS: 40,           // nilai akhir = 40% kuis + 60% bacaan
+  BOBOT_BACAAN: 60,
+  BATAS_BACAAN_MIN: 70,     // di bawah nilai bacaan ini, kandidat otomatis tidak lolos
+
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxkv5Cqus5K9UCw9bdLjbPNVlzW8Xy1cl6XrVcnD9g_RTKRTSuhGrMfNhN6DPqcysY/exec",           // isi dengan URL Web App Google Apps Script (lihat panduan). Kosong = mode file.
+  WA_HRD: "6282370210017",               // nomor WhatsApp HRD, format 628xxxxxxxxxx
+  PIN_LOKAL: "taqwa123"     // PIN mode penilai jika SCRIPT_URL kosong
+};
+
+/* ===================================================================== */
+const BANK = JSON.parse(decodeURIComponent(escape(atob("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".split("").reverse().join("")))));
+const BANK_MAP = Object.fromEntries(BANK.map(q => [q.id, q]));
+const LEVEL = ["Dasar", "Menengah", "Lanjut", "Dengar"];
+const TOTAL_SOAL = LEVEL.reduce((t, l) => t + Math.min(CONFIG.KOMPOSISI[l] || 0, BANK.filter(q => q.lv === l).length), 0);
+const RUBRIK = [
+  { k:"makhraj", n:"Makharijul huruf", b:25, hitung:true,
+    ringan:"Huruf kurang sempurna, tapi masih terdengar sebagai huruf yang benar",
+    berat:"Huruf berubah jadi huruf lain, misalnya ⁦ع jadi ء⁩, ⁦ح jadi ه⁩, ⁦ذ jadi ز⁩, ⁦ث jadi س⁩, ⁦ص jadi س⁩, ⁦ض jadi د⁩, ⁦ظ jadi ز⁩, ⁦ق jadi ك⁩" },
+  { k:"lancar", n:"Kelancaran & harakat", b:20, hitung:true,
+    ringan:"Tersendat, berhenti lama, atau mengulang kata",
+    berat:"Salah harakat, atau ada huruf/kata yang terlewat atau tertambah" },
+  { k:"ghunnah", n:"Nun/mim sukun & ghunnah", b:15, hitung:true,
+    ringan:"Dengung kurang atau lebih dari 2 harakat",
+    berat:"Hukum tidak dijalankan: ikhfa/idgham/iqlab dibaca jelas, atau dengung hilang" },
+  { k:"mad", n:"Hukum mad", b:15, hitung:true,
+    ringan:"Panjang mad far'i (wajib, jaiz, 'aridh) kurang konsisten",
+    berat:"Mad thabi'i dibaca pendek, huruf pendek dipanjangkan, atau mad wajib/lazim hanya 2 harakat" },
+  { k:"sifat", n:"Sifatul huruf", b:10, hitung:true,
+    ringan:"Tebal-tipis kurang tepat sesekali",
+    berat:"Huruf tebal dibaca tipis (atau sebaliknya) sampai jelas berbeda, atau qalqalah hilang" },
+  { k:"waqaf", n:"Waqaf & ibtida'", b:5, hitung:true,
+    ringan:"Berhenti atau memulai kurang tepat, tapi makna tidak rusak",
+    berat:"Berhenti atau memulai di tempat yang merusak makna" },
+  { k:"gharib", n:"Bacaan gharib (bacaan 3)", b:5,
+    pilih:[[1,"Tidak dibaca / salah"],[3,"Dibaca, kurang sempurna"],[5,"Tepat sesuai riwayat Hafs"]] },
+  { k:"suara", n:"Suara & tartil", b:5,
+    pilih:[[1,"Sulit didengar"],[2,"Tergesa-gesa atau terlalu pelan"],[3,"Tempo tidak stabil"],[4,"Sesekali terlalu cepat"],[5,"Jelas, tartil, layak dicontoh anak"]] }
+];
+const poinKeSkor = p => p === 0 ? 5 : p <= 2 ? 4 : p <= 5 ? 3 : p <= 8 ? 2 : 1;
+const RENTANG = { 5: "0 poin", 4: "1–2 poin", 3: "3–5 poin", 2: "6–8 poin", 1: "9+ poin" };
+const KEY_STATE = "tq_seleksi_state_v1", KEY_DONE = "tq_seleksi_done_v1", KEY_ADMIN = "tq_admin_v1";
+
+/* ---------- util ---------- */
+function tanya(msg, ok = "Ya, lanjutkan", batal = "Batal") {
+  return new Promise(res => {
+    const m = document.getElementById("modal");
+    document.getElementById("mmsg").textContent = msg;
+    const b = document.getElementById("mbtn"); b.innerHTML = "";
+    const tutup = v => { m.classList.remove("on"); res(v); };
+    if (batal) { const x = document.createElement("button"); x.className = "btn sec"; x.textContent = batal; x.onclick = () => tutup(false); b.appendChild(x); }
+    const y = document.createElement("button"); y.className = "btn"; y.textContent = ok; y.onclick = () => tutup(true); b.appendChild(y);
+    m.classList.add("on"); y.focus();
+  });
+}
+const info = msg => tanya(msg, "OK", null);
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const isAr = s => /^[؀-ۿݐ-ݿ\s·…،]+$/.test(String(s).trim());
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mmss = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const fmtTgl = t => new Date(t).toLocaleString("id-ID", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+const ls = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn(e); } },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+const ICON = {
+  mic: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+
+/* ---------- teks Al-Qur'an (Mushaf Standar Indonesia, Kemenag) ---------- */
+const SUMBER_QURAN = s => [
+  `https://cdn.jsdelivr.net/gh/nyancodeid/quran-api-go@master/dist/surah/${s}.json`,
+  `https://raw.githubusercontent.com/nyancodeid/quran-api-go/master/dist/surah/${s}.json`
+];
+const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const judulBacaan = p => `QS. ${p.nama} ${p.a === p.b ? "ayat " + p.a : "ayat " + p.a + "–" + p.b}`;
+const _cacheAyat = {};
+async function ambilAyat(p) {
+  const k = `${p.s}:${p.a}-${p.b}`;
+  if (_cacheAyat[k]) return _cacheAyat[k];
+  for (const u of SUMBER_QURAN(p.s)) {
+    try {
+      const j = await (await fetch(u)).json();
+      const ay = j.ayat.filter(x => x.index >= p.a && x.index <= p.b).map(x => ({ n: x.index, t: String(x.text).trim() }));
+      if (ay.length === p.b - p.a + 1) return (_cacheAyat[k] = ay);
+    } catch (e) {}
+  }
+  return null;
+}
+const mushafHTML = teks => teks.map(x => `${esc(x.t)} <span class="no">﴿${toAr(x.n)}﴾</span>`).join(" ");
+const fokusOf = b => { for (const k of CONFIG.BACAAN_KELOMPOK) for (const p of k.pilihan) if (p.s === b.s && p.a === b.a) return p.fokus || ""; return ""; };
+let wakeLock = null;
+async function jagaLayar(on) {
+  try {
+    if (on && !wakeLock && navigator.wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener?.("release", () => wakeLock = null); }
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (e) {}
+}
+
+/* ---------- jadwal ---------- */
+const jumlahSlot = j => Object.values(j || {}).reduce((t, a) => t + a.length, 0);
+const jamPerMinggu = j => jumlahSlot(j) * CONFIG.JAM_PER_SLOT;
+const ringkasJadwal = j => CONFIG.HARI.filter(h => j?.[h]?.length).map(h => `${h}: ${j[h].slice().sort((a, b) => a - b).map(i => CONFIG.SLOT[i]).join(", ")}`).join("; ");
+function jadwalRO(j) {
+  return `<table class="jadwal ro"><tr><th class="jam"></th>${CONFIG.HARI.map(h => `<th>${h.slice(0, 3)}</th>`).join("")}</tr>
+    ${CONFIG.SLOT.map((sl, si) => `<tr><th class="jam">${sl.replace(/\.00/g, "")}</th>${CONFIG.HARI.map(h => `<td><div class="${j?.[h]?.includes(si) ? "on" : ""}"></div></td>`).join("")}</tr>`).join("")}</table>`;
+}
+let jadwalDraft = {};
+function gambarJadwal() {
+  const el = $("#jadwalbox"); if (!el) return;
+  el.innerHTML = `<table class="jadwal"><tr><th class="jam">Jam / Hari</th>${CONFIG.HARI.map((h, hi) => `<th onclick="toggleHari(${hi})" title="Pilih/batalkan sehari penuh">${h.slice(0, 3)}</th>`).join("")}</tr>
+    ${CONFIG.SLOT.map((sl, si) => `<tr><th class="jam" onclick="toggleSlot(${si})" style="cursor:pointer">${sl.replace(/\.00/g, "")}</th>${CONFIG.HARI.map(h => `<td><button type="button" class="${jadwalDraft[h]?.includes(si) ? "on" : ""}" onclick="toggleSel('${h}',${si})">${jadwalDraft[h]?.includes(si) ? "✓" : ""}</button></td>`).join("")}</tr>`).join("")}</table>`;
+  if (jumlahSlot(jadwalDraft)) $("#fjadwal")?.classList.remove("bad");
+  const t = $("#jadwaltot"); if (t) t.innerHTML = `Total ketersediaan: <b>${jamPerMinggu(jadwalDraft)} jam/minggu</b>`;
+}
+function toggleSel(h, si) { const a = (jadwalDraft[h] = jadwalDraft[h] || []); const k = a.indexOf(si); k < 0 ? a.push(si) : a.splice(k, 1); gambarJadwal(); }
+function toggleHari(hi) { const h = CONFIG.HARI[hi], penuh = (jadwalDraft[h] || []).length === CONFIG.SLOT.length; jadwalDraft[h] = penuh ? [] : CONFIG.SLOT.map((_, i) => i); gambarJadwal(); }
+function toggleSlot(si) { const semua = CONFIG.HARI.every(h => jadwalDraft[h]?.includes(si)); CONFIG.HARI.forEach(h => { const a = (jadwalDraft[h] = jadwalDraft[h] || []); const k = a.indexOf(si); if (semua && k >= 0) a.splice(k, 1); if (!semua && k < 0) a.push(si); }); gambarJadwal(); }
+
+/* =====================================================================
+   ALUR KANDIDAT
+   ===================================================================== */
+let S = ls.get(KEY_STATE) || { stage: "welcome" };
+const save = () => ls.set(KEY_STATE, S);
+let tick = null, rekaman = [], recCtl = null;
+
+function go(stage) { S.stage = stage; save(); render(); window.scrollTo(0, 0); }
+
+function render() {
+  if (location.hash === "#admin") return renderAdmin();
+  $("#subtitle").textContent = "Taqwa Quran Teacher Recruitment";
+  app.classList.remove("wide");
+  $("#foot").classList.toggle("hide", S.stage === "quiz" || S.stage === "record");
+  const done = ls.get(KEY_DONE);
+  if (done && S.stage !== "finish") return viewSudah(done);
+  ({ welcome: viewWelcome, biodata: viewBiodata, rules: viewRules, quiz: viewQuiz, quizdone: viewQuizDone, record: viewRecord, finish: viewFinish }[S.stage] || viewWelcome)();
+  updateTimer();
+}
+
+function viewWelcome() {
+  const n = TOTAL_SOAL, menit = Math.round(n * CONFIG.DETIK_PER_SOAL / 60);
+  app.innerHTML = `
+  <div class="hero2">
+    <div class="bism">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <span class="eyebrow"><span class="dots"><i></i><i></i></span>Taqwa Quran Teacher Recruitment</span>
+    <h1>Assalamu'alaikum, calon pengajar Taqwa!</h1>
+    <p>Terima kasih sudah melamar sebagai pengajar ngaji privat di Taqwa Qur'an. Tes online ini adalah <b>tahap pertama seleksi</b> dan memakan waktu sekitar ${menit + 20} menit.</p>
+    <div class="flow"><span class="on">1 · Tes online</span><span>2 · Interview Zoom</span><span>3 · Interview di kantor</span></div>
+  </div>
+  <div class="card">
+    <div class="steps">
+      <div class="step"><b><span class="n">1</span>Data diri</b><span>Sekitar 3 menit</span></div>
+      <div class="step"><b><span class="n">2</span>Ujian tajwid</b><span>${n} soal pilihan ganda${CONFIG.KOMPOSISI.Dengar ? ` (termasuk ${CONFIG.KOMPOSISI.Dengar} uji pendengaran)` : ""}, ${menit} menit</span></div>
+      <div class="step"><b><span class="n">3</span>Rekaman bacaan</b><span>${CONFIG.BACAAN_KELOMPOK.length} bacaan acak, ayat tampil di layar HP</span></div>
+    </div>
+    <h3>Sebelum mulai, siapkan:</h3>
+    <ul class="check" style="margin-top:10px">
+            <li>Tempat yang tenang, tanpa suara TV atau kendaraan</li>
+      <li>HP dengan mikrofon berfungsi, baterai cukup, dan internet stabil</li>
+      <li><b>Earphone atau speaker</b>, karena ada soal uji pendengaran</li>
+      <li>Waktu luang sekitar ${menit + 20} menit tanpa terputus</li>
+    </ul>
+    <div class="notice warn" style="margin-top:16px">Ujian hanya dapat dikerjakan <b>satu kali</b>. Kerjakan dengan jujur, tanpa bantuan orang lain atau buku.</div>
+    <div class="row between" style="margin-top:4px;flex-wrap:wrap-reverse">
+  <div class="gratis">✓ Proses rekrutmen ini <b>tidak dipungut biaya apa pun (gratis)</b>. Waspadai pihak yang meminta bayaran atas nama Taqwa Qur'an.</div>
+      <button class="btn" onclick="go('biodata')">Mulai isi data diri →</button>
+    </div>
+  </div>`;
+}
+
+const STATUS_PEND = ["Sedang kuliah", "Sudah lulus kuliah", "Lulus SMA/sederajat, tidak/belum kuliah"];
+const KENDARAAN = ["Ya", "Tidak"];
+function updPend() {
+  const st = document.querySelector('input[name=statusPend]:checked')?.value || "";
+  const kuliah = st === "Sedang kuliah", lulus = st === "Sudah lulus kuliah", sma = st.startsWith("Lulus SMA");
+  const set = (id, h) => { const el = $(id); if (el) el.innerHTML = h + ' <span class="req">*</span>'; };
+  set("#lblJenjang", kuliah ? "Jenjang yang sedang ditempuh" : "Jenjang pendidikan terakhir");
+  set("#lblKampus", kuliah ? "Nama kampus saat ini" : sma ? "Nama sekolah / pesantren terakhir" : "Nama kampus tempat lulus");
+  set("#lblTahun", kuliah ? "Semester saat ini" : "Tahun lulus");
+  const t = document.querySelector("input[name=tahun]");
+  if (t) { t.placeholder = kuliah ? "cth. 5" : "cth. 2021"; t.min = kuliah ? 1 : 1980; t.max = kuliah ? 14 : new Date().getFullYear(); }
+  const e = $("#errTahun"); if (e) e.textContent = kuliah ? "Isi semester (1–14)" : "Isi tahun lulus yang valid";
+  const kp = document.querySelector("input[name=kampus]"); if (kp) kp.placeholder = sma ? "cth. MAN 4 Jakarta" : "cth. UIN Syarif Hidayatullah Jakarta";
+  $("#fJurusan")?.classList.toggle("hide", sma);
+}
+const METODE = ["Iqro'", "Ummi", "Tilawati", "Qiro'ati", "Wafa", "Yanbu'a", "Al-Baghdadi", "Lainnya"];
+function viewBiodata() {
+  const b = S.bio || {};
+  const sel = (v, o) => v === o ? "selected" : "";
+  app.innerHTML = `
+  <div class="card">
+    <h2>1. Data diri</h2>
+    <p class="mut small">Kolom bertanda <span style="color:var(--red)">*</span> wajib diisi.</p>
+    <form id="fbio" class="grid2" novalidate>
+      <div class="field full"><label>Nama lengkap <span class="req">*</span></label><input type="text" name="nama" value="${esc(b.nama)}" autocomplete="name"><div class="err">Isi nama lengkap</div></div>
+      <div class="field"><label>Jenis kelamin <span class="req">*</span></label>
+        <select name="jk"><option value="">Pilih…</option><option ${sel(b.jk,"Ikhwan (laki-laki)")}>Ikhwan (laki-laki)</option><option ${sel(b.jk,"Akhwat (perempuan)")}>Akhwat (perempuan)</option></select><div class="err">Pilih jenis kelamin</div></div>
+      <div class="field"><label>Usia (tahun) <span class="req">*</span></label><input type="number" name="usia" min="15" max="80" value="${esc(b.usia)}"><div class="err">Isi usia yang valid</div></div>
+      <div class="field"><label>Nomor WhatsApp <span class="req">*</span></label><input type="tel" name="wa" placeholder="08xxxxxxxxxx" value="${esc(b.wa)}"><div class="err">Isi nomor WhatsApp yang valid</div></div>
+      <div class="field"><label>Email</label><input type="email" name="email" value="${esc(b.email)}"></div>
+      <div class="field"><label>Domisili (kecamatan, kota) <span class="req">*</span></label><input type="text" name="domisili" placeholder="cth. Cibubur, Jakarta Timur" value="${esc(b.domisili)}"><div class="err">Isi domisili</div></div>
+      <div class="field"><label>Kode pos tempat tinggal <span class="req">*</span></label><input type="text" name="kodepos" inputmode="numeric" maxlength="5" placeholder="cth. 13720" value="${esc(b.kodepos)}"><div class="err">Isi 5 angka kode pos</div></div>
+      <div class="field full" style="margin-top:-6px"><div class="notice warn small" style="margin:0"><b>Penting:</b> kode pos dipakai untuk mencocokkan Anda dengan murid di zona terdekat. Pastikan kode pos sesuai alamat tempat tinggal Anda saat ini, bukan alamat KTP jika berbeda. Kode pos yang salah bisa membuat Anda mendapat murid yang jauh atau tidak mendapat murid sama sekali.</div></div>
+      <div class="field full" style="margin-top:8px"><h3 style="margin:0">Pendidikan</h3><p class="small mut" style="margin:2px 0 0">Untuk mengetahui apakah Anda sedang kuliah atau sudah lulus, dan dari kampus/sekolah mana.</p></div>
+      <div class="field full"><label>Status pendidikan saat ini <span class="req">*</span></label>
+        <div class="chips">${STATUS_PEND.map(x=>`<label class="chip"><input type="radio" name="statusPend" value="${x}" ${b.statusPend===x?"checked":""} onchange="updPend()">${x}</label>`).join("")}</div><div class="err">Pilih status pendidikan</div></div>
+      <div class="field"><label id="lblJenjang">Jenjang pendidikan <span class="req">*</span></label>
+        <select name="pendidikan"><option value="">Pilih…</option>${["SMA/SMK/MA","Pesantren (setara SMA)","D3","S1","S2/S3"].map(x=>`<option ${sel(b.pendidikan,x)}>${x}</option>`).join("")}</select><div class="err">Pilih jenjang pendidikan</div></div>
+      <div class="field"><label id="lblKampus">Nama kampus / sekolah <span class="req">*</span></label><input type="text" name="kampus" placeholder="cth. UIN Syarif Hidayatullah Jakarta" value="${esc(b.kampus)}"><div class="err">Isi nama kampus atau sekolah</div></div>
+      <div class="field" id="fJurusan"><label>Jurusan / program studi <span class="req">*</span></label><input type="text" name="jurusan" placeholder="cth. Pendidikan Agama Islam" value="${esc(b.jurusan)}"><div class="err">Isi jurusan</div></div>
+      <div class="field"><label id="lblTahun">Tahun lulus <span class="req">*</span></label><input type="number" name="tahun" value="${esc(b.tahun)}"><div class="err" id="errTahun">Isi tahun lulus</div></div>
+      <div class="field full"><label>Riwayat pesantren / lembaga tahfidz (jika ada)</label><input type="text" name="pesantren" placeholder="cth. Ponpes Darunnajah Jakarta, 2014–2017" value="${esc(b.pesantren)}"></div>
+      <div class="field full" style="margin-top:8px"><h3 style="margin:0">Pengalaman mengajar</h3></div>
+      <div class="field"><label>Pengalaman mengajar ngaji (tahun) <span class="req">*</span></label><input type="number" name="pengalaman" min="0" max="60" value="${esc(b.pengalaman)}"><div class="err">Isi angka (0 jika belum pernah)</div></div>
+      <div class="field"><label>Jumlah hafalan (juz)</label><input type="number" name="hafalan" min="0" max="30" step="0.5" value="${esc(b.hafalan)}"></div>
+      <div class="field full"><label>Metode yang dikuasai <span class="req">*</span></label>
+        <div class="chips">${METODE.map(m=>`<label class="chip"><input type="checkbox" name="metode" value="${m}" ${(b.metode||[]).includes(m)?"checked":""}>${m}</label>`).join("")}</div><div class="err">Pilih minimal satu metode</div></div>
+      <div class="field full"><label>Syahadah / sertifikat yang dimiliki</label><input type="text" name="syahadah" placeholder="cth. Sertifikasi guru Ummi 2023" value="${esc(b.syahadah)}"></div>
+      <div class="field full"><label>Punya kendaraan bermotor untuk ke rumah murid? <span class="req">*</span></label>
+        <p class="small mut" style="margin:0 0 8px">Pengajar privat datang ke rumah murid, jadi kami perlu tahu cara Anda bepergian.</p>
+        <div class="chips">${KENDARAAN.map(x=>`<label class="chip"><input type="radio" name="kendaraan" value="${x}" ${b.kendaraan===x?"checked":""}>${x}</label>`).join("")}</div><div class="err">Pilih salah satu</div></div>
+      <div class="field full"><label>Bersedia mengajar privat datang ke rumah murid? <span class="req">*</span></label>
+        <div class="chips">${["Ya, bersedia","Hanya online","Belum bisa"].map(x=>`<label class="chip"><input type="radio" name="privat" value="${x}" ${b.privat===x?"checked":""}>${x}</label>`).join("")}</div><div class="err">Pilih salah satu</div></div>
+      <div class="field full" id="fjadwal"><label>Jadwal ketersediaan mengajar <span class="req">*</span></label>
+        <p class="small mut" style="margin:0 0 8px">Ketuk kotak pada hari dan jam ketika Anda <b>bisa mengajar</b>. Ketuk nama hari untuk memilih sehari penuh. Hari Minggu libur. Murid akan dibagikan sesuai jadwal ini: makin banyak waktu yang tersedia, makin banyak murid yang bisa Anda ajar.</p>
+        <div id="jadwalbox"></div>
+        <div class="small" id="jadwaltot" style="margin-top:6px"></div>
+        <div class="err">Pilih minimal satu waktu ketersediaan</div></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="jujur" ${b.jujur?"checked":""}><span>Saya menyatakan data di atas benar dan akan mengerjakan tes ini sendiri dengan jujur.</span></label><div class="err">Centang pernyataan ini untuk melanjutkan</div></div>
+    </form>
+    <div class="row between" style="margin-top:18px"><button class="btn ghost" onclick="simpanDraftJadwal();go('welcome')">← Kembali</button><button class="btn" onclick="simpanBio()">Lanjut →</button></div>
+  </div>`;
+  jadwalDraft = JSON.parse(JSON.stringify(b.jadwal || {}));
+  gambarJadwal();
+  updPend();
+}
+function simpanDraftJadwal() { S.bio = { ...(S.bio || {}), jadwal: jadwalDraft }; save(); }
+function simpanBio() {
+  const f = $("#fbio"), fd = new FormData(f);
+  const b = {
+    nama: (fd.get("nama")||"").trim(), jk: fd.get("jk")||"", usia: fd.get("usia")||"", wa: (fd.get("wa")||"").replace(/[^\d+]/g,""),
+    email: (fd.get("email")||"").trim(), domisili: (fd.get("domisili")||"").trim(), kodepos: (fd.get("kodepos")||"").replace(/\D/g,""), pendidikan: fd.get("pendidikan")||"",
+    statusPend: fd.get("statusPend")||"", kampus: (fd.get("kampus")||"").trim(), jurusan: (fd.get("jurusan")||"").trim(), tahun: fd.get("tahun")||"",
+    pesantren: (fd.get("pesantren")||"").trim(), kendaraan: fd.get("kendaraan")||"",
+    pengalaman: fd.get("pengalaman")||"", hafalan: fd.get("hafalan")||"", metode: fd.getAll("metode"),
+    syahadah: (fd.get("syahadah")||"").trim(), privat: fd.get("privat")||"", jujur: !!fd.get("jujur"),
+    jadwal: Object.fromEntries(CONFIG.HARI.filter(h => jadwalDraft[h]?.length).map(h => [h, jadwalDraft[h].slice().sort((x, y) => x - y)]))
+  };
+  const cek = {
+    nama: b.nama.length >= 3, jk: !!b.jk, usia: +b.usia >= 15 && +b.usia <= 80, wa: b.wa.replace(/\D/g,"").length >= 9,
+    domisili: b.domisili.length >= 3, kodepos: /^\d{5}$/.test(b.kodepos), pendidikan: !!b.pendidikan, statusPend: !!b.statusPend, kampus: b.kampus.length >= 3,
+    jurusan: b.statusPend.startsWith("Lulus SMA") || b.jurusan.length >= 2,
+    tahun: b.statusPend === "Sedang kuliah" ? (+b.tahun >= 1 && +b.tahun <= 14) : (+b.tahun >= 1980 && +b.tahun <= new Date().getFullYear()),
+    kendaraan: !!b.kendaraan, pengalaman: b.pengalaman !== "" && +b.pengalaman >= 0,
+    metode: b.metode.length > 0, privat: !!b.privat, jadwal: jumlahSlot(b.jadwal) > 0, jujur: b.jujur
+  };
+  let ok = true;
+  f.querySelectorAll(".field").forEach(el => el.classList.remove("bad"));
+  for (const [k, v] of Object.entries(cek)) if (!v) { ok = false; const el = k === "jadwal" ? $("#fjadwal") : f.querySelector(`[name=${k}]`); el && el.closest(".field").classList.add("bad"); }
+  if (!ok) { f.querySelector(".bad")?.scrollIntoView({ behavior:"smooth", block:"center" }); return; }
+  S.bio = b; go("rules");
+}
+
+function viewRules() {
+  const n = TOTAL_SOAL, menit = Math.round(n * CONFIG.DETIK_PER_SOAL / 60);
+  app.innerHTML = `
+  <div class="card">
+    <h2>2. Ujian tajwid — aturan</h2>
+    <ul class="clean">
+      <li>Jumlah soal: <b>${n} soal</b> pilihan ganda. Setiap jawaban benar mendapat skor.</li>
+      ${CONFIG.KOMPOSISI.Dengar ? `<li><b>${CONFIG.KOMPOSISI.Dengar} soal terakhir adalah uji pendengaran.</b> Tekan tombol putar, dengarkan bacaan qari, lalu tentukan hukum tajwid pada lafaz yang ditandai. Setiap rekaman hanya bisa diputar <b>${CONFIG.MAKS_PUTAR} kali</b>, jadi siapkan earphone dan simak baik-baik.</li>` : ""}
+      <li>Waktu: <b>${menit} menit</b>. Saat waktu habis, jawaban terkirim otomatis.</li>
+      <li>Anda boleh berpindah soal dan menandai soal yang masih ragu-ragu.</li>
+      <li>Jangan berpindah ke tab atau aplikasi lain. Setiap perpindahan dicatat oleh sistem.</li>
+      <li>Jika halaman tidak sengaja tertutup, buka kembali dan ujian berlanjut. Waktu tetap berjalan.</li>
+    </ul>
+    <div class="notice info" style="margin-top:14px">Bismillah. Semoga Allah mudahkan.</div>
+    <div class="row between"><button class="btn ghost" onclick="go('biodata')">← Ubah data diri</button><button class="btn gold" onclick="mulaiKuis()">Mulai ujian sekarang</button></div>
+  </div>`;
+}
+
+function pilihSoal() {
+  const out = [];
+  LEVEL.forEach(lv => {
+    const per = {};
+    BANK.filter(q => q.lv === lv).forEach(q => (per[q.t] = per[q.t] || []).push(q));
+    const lists = shuffle(Object.values(per).map(l => shuffle(l.slice())));
+    const total = lists.reduce((t, l) => t + l.length, 0), n = Math.min(CONFIG.KOMPOSISI[lv] || 0, total), ambil = [];
+    for (let i = 0; ambil.length < n; i++) { const l = lists[i % lists.length]; if (l.length) ambil.push(l.pop()); }
+    out.push(...shuffle(ambil));
+  });
+  return out;
+}
+function mulaiKuis() {
+  const soal = pilihSoal();
+  const now = Date.now();
+  S.id = "TQ-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  S.kuis = { items: soal.map(q => ({ id: q.id, ord: shuffle(q.o.map((_, i) => i)) })), jawab: {}, ragu: {}, idx: 0, mulai: now, akhir: now + soal.length * CONFIG.DETIK_PER_SOAL * 1000, pindahTab: 0 };
+  S.bacaan = CONFIG.BACAAN_KELOMPOK.map(k => { const p = k.pilihan[Math.floor(Math.random() * k.pilihan.length)]; return { kel: k.nama, nama: p.nama, s: p.s, a: p.a, b: p.b, teks: null }; });
+  S.buka = {};
+  go("quiz");
+  muatTeksBacaan();
+}
+async function muatTeksBacaan() {
+  if (!S.bacaan) return;
+  let ubah = false;
+  for (const p of S.bacaan) if (!p.teks) { const t = await ambilAyat(p); if (t) { p.teks = t; ubah = true; } }
+  if (ubah) { save(); if (S.stage === "record" && location.hash !== "#admin") render(); }
+}
+
+function viewQuiz() {
+  const K = S.kuis, it = K.items[K.idx], q = BANK_MAP[it.id], terjawab = Object.keys(K.jawab).length;
+  app.innerHTML = `
+  <div class="qwrap">
+    <div class="card">
+      <div class="qhead"><span class="qnum">Soal ${K.idx + 1} dari ${K.items.length}</span><span class="tag">${esc(q.t)}</span></div>
+      <div class="prog"><div style="width:${terjawab / K.items.length * 100}%"></div></div>
+      ${q.au ? (() => { const sisa = CONFIG.MAKS_PUTAR - (K.putar?.[q.id] || 0); return `<div class="dengar"><button class="btn" id="bputar" ${sisa <= 0 ? "disabled" : ""} onclick="putarSoal('${q.id}')">${sisa <= 0 ? "Kesempatan putar habis" : "▶ Putar bacaan"}</button><div class="info"><b>Uji pendengaran</b> · QS. ${esc(q.au.nama)}: ${q.au.a}<br>Sisa putar: <b id="sisaputar">${Math.max(0, sisa)}</b> dari ${CONFIG.MAKS_PUTAR}</div></div>`; })() : ""}
+      <div class="qtext">${esc(q.q)}</div>
+      ${q.ar ? `<div class="arab ${q.au ? "tanda" : ""}">${esc(q.ar)}</div>` : ""}
+      <div>${it.ord.map((oi, k) => `<button class="opt ${K.jawab[it.id] === oi ? "sel" : ""}" onclick="jawab(${oi})"><span class="L">${"ABCD"[k]}</span><span class="t ${isAr(q.o[oi]) ? "ar" : ""}">${esc(q.o[oi])}</span></button>`).join("")}</div>
+      <label class="check" style="margin:8px 0 16px"><input type="checkbox" ${K.ragu[it.id] ? "checked" : ""} onchange="S.kuis.ragu['${it.id}']=this.checked;save();render()"><span>Tandai ragu-ragu</span></label>
+      <div class="row between">
+        <button class="btn sec" ${K.idx === 0 ? "disabled" : ""} onclick="pindahSoal(-1)">← Sebelumnya</button>
+        ${K.idx < K.items.length - 1 ? `<button class="btn" onclick="pindahSoal(1)">Berikutnya →</button>` : `<button class="btn gold" onclick="konfirmasiSelesai()">Selesai ujian</button>`}
+      </div>
+    </div>
+    <div class="card nav">
+      <b>Navigasi soal</b>
+      <div class="small mut">${terjawab} dari ${K.items.length} terjawab</div>
+      <div class="ngrid">${K.items.map((x, i) => `<button class="nb ${K.ragu[x.id] ? "flag" : K.jawab[x.id] !== undefined ? "ans" : ""} ${i === K.idx ? "cur" : ""}" onclick="hentikanAudioSoal();S.kuis.idx=${i};save();render()">${i + 1}</button>`).join("")}</div>
+      <div class="legend"><span><i style="background:var(--g);border-color:var(--g)"></i>Sudah dijawab</span><span><i style="background:var(--gold);border-color:var(--gold)"></i>Ragu-ragu</span><span><i></i>Belum dijawab</span></div>
+      <button class="btn gold sm" style="width:100%;margin-top:14px" onclick="konfirmasiSelesai()">Selesai ujian</button>
+    </div>
+  </div>`;
+}
+let _audioSoal = null;
+function putarSoal(id) {
+  const K = S.kuis, q = BANK_MAP[id]; K.putar = K.putar || {};
+  if ((K.putar[id] || 0) >= CONFIG.MAKS_PUTAR) return;
+  if (_audioSoal) { _audioSoal.pause(); _audioSoal = null; }
+  const file = String(q.au.s).padStart(3, "0") + String(q.au.a).padStart(3, "0") + ".mp3";
+  let i = 0; const au = new Audio(); _audioSoal = au;
+  const b = $("#bputar");
+  const coba = () => { au.src = CONFIG.AUDIO_QARI[i] + file; au.play().catch(() => {}); };
+  au.onerror = () => { if (++i < CONFIG.AUDIO_QARI.length) coba(); else { if (b) { b.disabled = false; b.textContent = "▶ Putar bacaan"; } info("Rekaman gagal dimuat. Periksa koneksi internet lalu coba lagi. Kesempatan putar Anda tidak berkurang."); } };
+  au.onplaying = () => { if (au._dihitung) return; au._dihitung = true; K.putar[id] = (K.putar[id] || 0) + 1; save(); const el = $("#sisaputar"); if (el) el.textContent = Math.max(0, CONFIG.MAKS_PUTAR - K.putar[id]); };
+  au.onended = () => { const bb = $("#bputar"); if (bb && S.kuis.items[S.kuis.idx].id === id) { const sisa = CONFIG.MAKS_PUTAR - (K.putar[id] || 0); bb.disabled = sisa <= 0; bb.textContent = sisa <= 0 ? "Kesempatan putar habis" : "▶ Putar lagi"; } };
+  if (b) { b.disabled = true; b.textContent = "Sedang diputar…"; }
+  coba();
+}
+function jawab(oi) { const it = S.kuis.items[S.kuis.idx]; S.kuis.jawab[it.id] = oi; save(); render(); }
+function hentikanAudioSoal() { if (_audioSoal) { _audioSoal.pause(); _audioSoal = null; } }
+function pindahSoal(d) { hentikanAudioSoal(); S.kuis.idx = Math.max(0, Math.min(S.kuis.items.length - 1, S.kuis.idx + d)); save(); render(); window.scrollTo(0, 0); }
+async function konfirmasiSelesai() {
+  const K = S.kuis, kosong = K.items.length - Object.keys(K.jawab).length, ragu = Object.values(K.ragu).filter(Boolean).length;
+  let msg = "Yakin ingin menyelesaikan ujian?";
+  if (kosong) msg += `\n\nMasih ada ${kosong} soal yang belum dijawab.`;
+  if (ragu) msg += `\n${ragu} soal ditandai ragu-ragu.`;
+  if (await tanya(msg, "Ya, selesaikan", "Periksa lagi")) selesaiKuis(false);
+}
+function selesaiKuis(habis) {
+  const K = S.kuis;
+  const h = hitungKuis({ items: K.items.map(x => x.id), jawab: K.jawab });
+  S.hasilKuis = { ...h, durasi: Math.round((Math.min(Date.now(), K.akhir) - K.mulai) / 1000), waktuHabis: habis, pindahTab: K.pindahTab };
+  go("quizdone");
+}
+function hitungKuis(k) {
+  let benar = 0, jumlah = 0; const perTopik = {}, salah = [], perLevel = {};
+  k.items.forEach(id => {
+    const q = BANK_MAP[id]; if (!q) return;
+    jumlah++; const t = (perTopik[q.t] = perTopik[q.t] || { b: 0, n: 0 }); t.n++;
+    const lv = (perLevel[q.lv || "Dasar"] = perLevel[q.lv || "Dasar"] || { b: 0, n: 0 }); lv.n++;
+    const j = k.jawab[id];
+    if (j === q.a) { benar++; t.b++; lv.b++; } else salah.push({ id, pilih: j });
+  });
+  return { benar, jumlah, skor: jumlah ? Math.round(benar / jumlah * 1000) / 10 : 0, perTopik, perLevel, salah };
+}
+
+function viewQuizDone() {
+  const h = S.hasilKuis;
+  app.innerHTML = `
+  <div class="card center">
+    <div class="okcircle">${ICON.ok}</div>
+    <h2>Ujian tajwid selesai${h.waktuHabis ? " (waktu habis)" : ""}</h2>
+    ${CONFIG.TAMPILKAN_SKOR_KE_KANDIDAT ? `<div class="score-big">${h.skor}</div><p class="mut">${h.benar} dari ${h.jumlah} jawaban benar</p>` : `<p class="mut">Jawaban Anda sudah tersimpan.</p>`}
+    <p>Langkah terakhir: rekam bacaan Al-Qur'an Anda.</p>
+    <div class="row" style="justify-content:center"><button class="btn" onclick="go('record')">Lanjut ke rekaman bacaan →</button></div>
+  </div>`;
+}
+
+/* ---------- rekaman ---------- */
+let prep = null;
+function ubahFs(d) { S.fs = Math.max(22, Math.min(48, (S.fs || 30) + d)); save(); document.documentElement.style.setProperty("--fs", S.fs + "px"); }
+function viewRecord() {
+  const P = S.bacaan || [];
+  document.documentElement.style.setProperty("--fs", (S.fs || 30) + "px");
+  if (P.some(p => !p.teks)) muatTeksBacaan();
+  const semua = P.length && P.every((_, i) => rekaman[i]);
+  document.body.classList.toggle("recording", !!recCtl);
+  app.innerHTML = `
+  <div class="card">
+    <h2>3. Rekaman bacaan Al-Qur'an</h2>
+    <p>Anda akan membaca <b>${P.length} bacaan</b> yang dipilih acak. Ayat baru tampil setelah Anda menekan <b>Tampilkan ayat</b>. Setelah itu ada waktu ${CONFIG.DETIK_PERSIAPAN} detik untuk membaca dalam hati, lalu rekaman dimulai otomatis.</p>
+    <ul class="clean small">
+      <li>Awali dengan ta'awudz. Jika bacaan dimulai dari awal surah, baca juga basmalah.</li>
+      <li>Baca dengan tartil dan suara jelas, tidak perlu dilagukan.</li>
+      <li>Setiap bacaan boleh diulang maksimal ${CONFIG.MAKS_ULANG_REKAM} kali.</li>
+      <li>Saat pertama merekam, browser meminta izin mikrofon. Pilih <b>Izinkan / Allow</b>.</li>
+    </ul>
+    <div class="row" style="margin-top:10px"><span class="small mut">Ukuran huruf ayat:</span><span class="fsbtn"><button onclick="ubahFs(-3)">A−</button><button onclick="ubahFs(3)">A+</button></span></div>
+  </div>
+  ${P.map((p, i) => recCard(p, i)).join("")}
+  <div class="row end" style="margin-bottom:20px"><button class="btn gold" ${semua && !recCtl ? "" : "disabled"} onclick="kirimHasil()">Kirim hasil tes</button></div>
+  ${recCtl ? `<div class="recbar"><button class="recbtn stop" onclick="stopRekam()" title="Selesai merekam">${ICON.stop}</button><div><div class="lbl">MEREKAM · Bacaan ${recCtl.idx + 1}</div><div class="rtime" id="rt">00:00</div></div><div class="meter"><div id="mtr"></div></div><span class="small mut">maks ${mmss(CONFIG.MAKS_DETIK_REKAM)}</span></div>` : ""}`;
+  rekaman.forEach((r, i) => { if (r) { const a = $("#aud" + i); if (a) a.src = r.url; } });
+}
+function recCard(p, i) {
+  const r = rekaman[i], aktif = recCtl && recCtl.idx === i, sibuk = (recCtl && !aktif) || (prep && prep.idx !== i);
+  const terkunci = i > 0 && !rekaman[i - 1];
+  const buka = S.buka?.[i], sisaUlang = CONFIG.MAKS_ULANG_REKAM - (r?.ulang || 0);
+  const teks = p.teks ? `<div class="mushaf">${mushafHTML(p.teks)}</div>`
+    : `<div class="notice warn small">Teks ayat belum termuat (periksa koneksi internet). <button class="btn sm sec" onclick="muatTeksBacaan()">Coba lagi</button><br>Jika tetap gagal, bacalah <b>${esc(judulBacaan(p))}</b> dari mushaf Anda.</div>`;
+  let isi;
+  if (terkunci) isi = `<p class="small mut">Selesaikan bacaan ${i} terlebih dahulu.</p>`;
+  else if (!buka) isi = `<button class="btn" ${sibuk ? "disabled" : ""} onclick="bukaAyat(${i})">Tampilkan ayat</button>`;
+  else if (aktif) isi = teks;
+  else if (prep && prep.idx === i) isi = `<div class="prep"><div class="cd" id="prepcd">${Math.max(0, Math.ceil((prep.sampai - Date.now()) / 1000))}</div><div style="flex:1"><b>Persiapan</b><div class="small mut">Baca dalam hati. Rekaman dimulai otomatis.</div></div><button class="btn" onclick="mulaiRekam(${i})">Mulai rekam sekarang</button></div>${teks}`;
+  else if (r) isi = `<audio id="aud${i}" controls preload="metadata"></audio>
+      <div class="row" style="margin-top:10px"><button class="btn sec sm" ${sisaUlang <= 0 || sibuk ? "disabled" : ""} onclick="mulaiRekam(${i})">Rekam ulang (${Math.max(0, sisaUlang)}x lagi)</button></div>
+      <details style="margin-top:8px"><summary class="small" style="cursor:pointer">Lihat ayat</summary>${teks}</details>`;
+  else isi = `${teks}<div class="row"><button class="recbtn" ${sibuk ? "disabled" : ""} onclick="mulaiRekam(${i})" title="Mulai rekam">${ICON.mic}</button><span class="small mut">Tekan untuk mulai merekam</span></div>`;
+  return `<div class="card rec ${r ? "done" : ""} ${terkunci ? "locked" : ""}" id="card${i}">
+    <h3><span>Bacaan ${i + 1}${buka ? `: ${esc(judulBacaan(p))}` : ""}</span>${r ? `<span class="badge b-ok">Terekam · ${mmss(r.durasi)}</span>` : `<span class="kel">${esc(p.kel)}</span>`}</h3>
+    ${isi}
+  </div>`;
+}
+function bukaAyat(i) {
+  S.buka = S.buka || {}; S.buka[i] = true; save();
+  jagaLayar(true);
+  prep = { idx: i, sampai: Date.now() + CONFIG.DETIK_PERSIAPAN * 1000 };
+  prep.t = setInterval(() => {
+    const sisa = Math.ceil((prep.sampai - Date.now()) / 1000), el = $("#prepcd");
+    if (el) el.textContent = Math.max(0, sisa);
+    if (sisa <= 0) mulaiRekam(i);
+  }, 250);
+  render();
+  setTimeout(() => $("#card" + i)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+}
+function hentikanPrep() { if (prep) { clearInterval(prep.t); prep = null; } }
+async function mulaiRekam(i) {
+  if (recCtl) return;
+  hentikanPrep();
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { render(); info("Browser ini tidak mendukung perekaman suara. Gunakan Google Chrome versi terbaru."); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { render(); info("Mikrofon tidak dapat diakses. Pastikan Anda menekan 'Izinkan' dan tidak ada aplikasi lain yang memakai mikrofon.\n\n(" + e.name + ")"); return; }
+  jagaLayar(true);
+  const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find(m => MediaRecorder.isTypeSupported?.(m)) || "";
+  const mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : {});
+  const chunks = [], t0 = Date.now();
+  let ac, an, raf;
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(stream).connect(an); } catch (e) {}
+  const buf = an ? new Uint8Array(an.fftSize) : null;
+  const loop = () => {
+    const el = $("#mtr"), rt = $("#rt"), dt = (Date.now() - t0) / 1000;
+    if (rt) rt.textContent = mmss(dt);
+    if (an && el) { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); el.style.width = Math.min(100, m / 128 * 180) + "%"; }
+    if (dt >= CONFIG.MAKS_DETIK_REKAM) return stopRekam();
+    raf = requestAnimationFrame(loop);
+  };
+  mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+  mr.onstop = () => {
+    cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); ac && ac.close();
+    const blob = new Blob(chunks, { type: mr.mimeType || mime || "audio/webm" });
+    const prev = rekaman[i];
+    if (prev?.url) URL.revokeObjectURL(prev.url);
+    rekaman[i] = { blob, url: URL.createObjectURL(blob), mime: blob.type, durasi: Math.round((Date.now() - t0) / 1000), ulang: prev ? prev.ulang + 1 : 0 };
+    recCtl = null; render();
+    if (rekaman.filter(Boolean).length === (S.bacaan || []).length) jagaLayar(false);
+    setTimeout(() => $("#card" + (rekaman[i + 1] || !S.bacaan[i + 1] ? i : i + 1))?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  };
+  recCtl = { idx: i, mr };
+  render();
+  mr.start(1000); loop();
+}
+function stopRekam() { if (recCtl?.mr?.state === "recording") recCtl.mr.stop(); }
+
+const blobToB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(b); });
+
+async function kirimHasil() {
+  if (!(await tanya("Kirim hasil tes sekarang? Setelah dikirim, tes tidak dapat diulang.", "Ya, kirim"))) return;
+  document.body.classList.remove("recording");
+  app.innerHTML = `<div class="card center"><h2>Menyiapkan hasil…</h2><p class="mut">Mohon tunggu, jangan tutup halaman ini.</p></div>`;
+  const audio = [];
+  for (let i = 0; i < S.bacaan.length; i++) {
+    const r = rekaman[i], p = S.bacaan[i];
+    audio.push({ judul: judulBacaan(p), kel: p.kel, s: p.s, a: p.a, b: p.b, nama: p.nama, mime: r.mime, durasi: r.durasi, ulang: r.ulang, data: await blobToB64(r.blob) });
+  }
+  jagaLayar(false);
+  const K = S.kuis, h = S.hasilKuis;
+  const hasil = {
+    versi: 1, id: S.id, waktuMulai: K.mulai, waktuKirim: Date.now(), biodata: S.bio,
+    jamMinggu: jamPerMinggu(S.bio.jadwal), jadwalRingkas: ringkasJadwal(S.bio.jadwal),
+    kuis: { items: K.items.map(x => x.id), jawab: K.jawab, benar: h.benar, jumlah: h.jumlah, skor: h.skor, durasi: h.durasi, waktuHabis: h.waktuHabis, pindahTab: h.pindahTab },
+    audio
+  };
+  window.__hasil = hasil;
+  S.terkirim = null;
+  if (CONFIG.SCRIPT_URL) {
+    app.innerHTML = `<div class="card center"><h2>Mengirim hasil…</h2><p class="mut">Mengunggah rekaman (sekitar ${Math.ceil(JSON.stringify(hasil).length / 1e6)} MB). Mohon tunggu, jangan tutup halaman ini.</p></div>`;
+    try {
+      const res = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "submit", data: hasil }) });
+      const j = await res.json();
+      S.terkirim = !!j.ok; if (!j.ok) S.kirimError = j.error || "Gagal";
+    } catch (e) { S.terkirim = false; S.kirimError = String(e); }
+  }
+  const ringkas = { ...hasil, audio: hasil.audio.map(a => ({ ...a, data: undefined })) };
+  ls.set(KEY_DONE, { id: hasil.id, nama: S.bio.nama, waktu: hasil.waktuKirim, skor: h.skor, terkirim: S.terkirim, ringkas });
+  go("finish");
+}
+function unduhHasil() {
+  const h = window.__hasil; if (!h) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(h)], { type: "application/json" }));
+  a.download = `Hasil_${h.biodata.nama.replace(/[^\w]+/g, "_")}_${h.id}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function waLink(id, nama, skor, file) {
+  if (!CONFIG.WA_HRD) return "";
+  const t = `Assalamu'alaikum, saya ${nama} telah menyelesaikan tes seleksi guru ngaji Taqwa Qur'an.\nID tes: ${id}${CONFIG.TAMPILKAN_SKOR_KE_KANDIDAT ? `\nSkor kuis: ${skor}` : ""}${file ? "\nFile hasil tes saya lampirkan setelah pesan ini." : ""}`;
+  return `https://wa.me/${CONFIG.WA_HRD}?text=${encodeURIComponent(t)}`;
+}
+function viewFinish() {
+  const d = ls.get(KEY_DONE) || {}, perluFile = !CONFIG.SCRIPT_URL || S.terkirim === false, wa = waLink(d.id, d.nama, d.skor, perluFile);
+  app.innerHTML = `
+  <div class="card center">
+    <div class="okcircle">${ICON.ok}</div>
+    <h1>Jazakumullahu khairan, ${esc((d.nama || "").split(" ")[0])}</h1>
+    <p class="mut">ID tes Anda: <b>${esc(d.id)}</b></p>
+    <p>Hasil tes akan diperiksa tim Taqwa Qur'an. Kandidat yang lolos akan dihubungi melalui WhatsApp untuk <b>interview awal via Zoom</b>, dilanjutkan <b>interview di kantor</b> (termasuk membaca langsung dan praktik mengajar).</p>
+    ${S.terkirim === true ? `<div class="notice info">✓ Hasil tes dan rekaman Anda sudah terkirim. Anda tidak perlu mengirim apa pun lagi.</div>` : ""}
+    ${S.terkirim === false ? `<div class="notice bad">Pengiriman otomatis gagal (${esc(S.kirimError || "")}). Jangan khawatir: unduh file hasil di bawah lalu kirimkan ke WhatsApp HRD.</div>` : ""}
+    ${!CONFIG.SCRIPT_URL ? `<div class="notice warn">Langkah terakhir: unduh file hasil tes di bawah, lalu kirimkan file tersebut ke WhatsApp HRD Taqwa Qur'an${CONFIG.WA_HRD ? "" : " sesuai petunjuk lowongan"}.</div>` : ""}
+    <div class="row" style="justify-content:center">
+      ${window.__hasil && perluFile ? `<button class="btn" onclick="unduhHasil()">Unduh file hasil tes</button>` : ""}
+      ${wa && perluFile ? `<a class="btn sec" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none">Kirim ke WhatsApp HRD</a>` : ""}
+    </div>
+    ${window.__hasil && perluFile ? `<p class="small mut" style="margin-top:12px">File tersimpan di folder Download. Di HP, kirim lewat WhatsApp → lampiran → Dokumen.</p>` : ""}
+  </div>`;
+}
+function viewSudah(d) {
+  app.innerHTML = `
+  <div class="card center">
+    <div class="okcircle">${ICON.ok}</div>
+    <h2>Anda sudah menyelesaikan tes ini</h2>
+    <p class="mut">Atas nama <b>${esc(d.nama)}</b> · ID ${esc(d.id)} · ${fmtTgl(d.waktu)}</p>
+    <p>Tes hanya dapat dikerjakan satu kali. Jika ada kendala, silakan hubungi HRD Taqwa Qur'an.</p>
+  </div>`;
+}
+
+/* ---------- timer & anti-curang ---------- */
+function updateTimer() {
+  const el = $("#timer");
+  clearInterval(tick);
+  if (location.hash === "#admin" || S.stage !== "quiz") { el.style.display = "none"; return; }
+  el.style.display = "block";
+  const f = () => {
+    const sisa = (S.kuis.akhir - Date.now()) / 1000;
+    el.textContent = "⏱ " + mmss(sisa);
+    el.className = sisa < 60 ? "crit" : sisa < 300 ? "warn" : "";
+    if (sisa <= 0) { clearInterval(tick); selesaiKuis(true); }
+  };
+  f(); tick = setInterval(f, 1000);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && S.stage === "quiz" && location.hash !== "#admin") { S.kuis.pindahTab++; save(); }
+});
+window.addEventListener("beforeunload", e => { if ((S.stage === "record" && rekaman.length) || recCtl) { e.preventDefault(); e.returnValue = ""; } });
+
+/* =====================================================================
+   MODE PENILAI
+   ===================================================================== */
+const A = { pin: sessionStorage.getItem("tq_pin") || "", data: ls.get(KEY_ADMIN, { cands: {} }), view: "list", sel: null, q: "", f: "", urutan: "akhir", hari: "", slot: "" };
+const saveA = () => ls.set(KEY_ADMIN, A.data);
+const idb = {
+  db: null,
+  open() { return this.db ? Promise.resolve() : new Promise((res, rej) => { const r = indexedDB.open("tq_admin", 1); r.onupgradeneeded = () => r.result.createObjectStore("audio"); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
+  async put(k, v) { await this.open(); return new Promise((res, rej) => { const t = this.db.transaction("audio", "readwrite"); t.objectStore("audio").put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+  async get(k) { await this.open(); return new Promise((res, rej) => { const r = this.db.transaction("audio").objectStore("audio").get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+};
+const b64ToBlob = (b64, mime) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: mime }); };
+
+function nilaiBacaan(rub) {
+  if (!rub || RUBRIK.some(r => !rub[r.k])) return null;
+  return Math.round(RUBRIK.reduce((s, r) => s + r.b * rub[r.k] / 5, 0) * 10) / 10;
+}
+function statusOf(c) {
+  const kuis = hitungKuis(c.kuis).skor, bac = nilaiBacaan(c.penilaian?.rubrik);
+  if (kuis < CONFIG.BATAS_KUIS_DINILAI) return { kuis, bac, akhir: null, st: "Tidak lolos kuis", cls: "b-no" };
+  if (bac === null) return { kuis, bac: null, akhir: null, st: "Menunggu penilaian", cls: "b-wait" };
+  const akhir = Math.round((kuis * CONFIG.BOBOT_KUIS + bac * CONFIG.BOBOT_BACAAN) / (CONFIG.BOBOT_KUIS + CONFIG.BOBOT_BACAAN) * 10) / 10;
+  let st, cls;
+  if (bac < CONFIG.BATAS_BACAAN_MIN) { st = "Tidak lolos"; cls = "b-no"; }
+  else if (akhir >= 80) { st = "Sangat direkomendasikan"; cls = "b-top"; }
+  else if (akhir >= 70) { st = "Direkomendasikan"; cls = "b-ok"; }
+  else if (akhir >= 60) { st = "Dipertimbangkan"; cls = "b-mid"; }
+  else { st = "Tidak lolos"; cls = "b-no"; }
+  return { kuis, bac, akhir, st, cls };
+}
+
+function renderAdmin() {
+  $("#subtitle").textContent = "Mode Penilai";
+  $("#timer").style.display = "none"; clearInterval(tick);
+  $("#foot").classList.add("hide");
+  app.classList.add("wide");
+  if (!A.pin) return adminLogin();
+  if (A.view === "detail" && A.data.cands[A.sel]) return adminDetail();
+  if (A.view === "bacaan") return adminBacaan();
+  if (A.view === "panduan") return adminPanduan();
+  adminList();
+}
+function adminLogin() {
+  app.classList.remove("wide");
+  app.innerHTML = `
+  <div class="card" style="max-width:420px;margin:40px auto">
+    <h2>Masuk sebagai penilai</h2>
+    <p class="mut small">${CONFIG.SCRIPT_URL ? "PIN diperiksa ke Google Sheet." : "Mode file (tanpa Google Sheet)."}</p>
+    <div class="field"><label>PIN</label><input class="inp" type="password" id="pin" onkeydown="if(event.key==='Enter')masuk()"></div>
+    <div class="err" id="pinerr" style="display:none">PIN salah</div>
+    <div class="row between" style="margin-top:14px"><a href="#" class="btn ghost" onclick="location.hash='';return false">← Halaman kandidat</a><button class="btn" id="bmasuk" onclick="masuk()">Masuk</button></div>
+  </div>`;
+  setTimeout(() => $("#pin")?.focus(), 50);
+}
+async function masuk() {
+  const pin = $("#pin").value.trim(); if (!pin) return;
+  $("#bmasuk").disabled = true;
+  let ok = false;
+  if (CONFIG.SCRIPT_URL) {
+    try { const r = await (await fetch(`${CONFIG.SCRIPT_URL}?action=ping&key=${encodeURIComponent(pin)}`)).json(); ok = !!r.ok; } catch (e) { info("Gagal menghubungi Google Sheet: " + e); }
+  } else ok = pin === CONFIG.PIN_LOKAL;
+  if (!ok) { $("#pinerr").style.display = "block"; $("#bmasuk").disabled = false; return; }
+  A.pin = pin; sessionStorage.setItem("tq_pin", pin);
+  renderAdmin();
+  if (CONFIG.SCRIPT_URL) muatSheet();
+}
+function keluar() { A.pin = ""; sessionStorage.removeItem("tq_pin"); location.hash = ""; }
+
+function adminList() {
+  const all = Object.values(A.data.cands).map(c => ({ c, s: statusOf(c) }));
+  const dinilai = all.filter(x => x.s.bac !== null), lolos = all.filter(x => x.s.akhir !== null && x.s.cls !== "b-no");
+  const perlu = all.filter(x => x.s.st === "Menunggu penilaian");
+  let rows = all.filter(x => {
+    const b = x.c.biodata, q = A.q.toLowerCase(), j = b.jadwal || {};
+    const cocokJadwal = (!A.hari && A.slot === "") ? true
+      : A.hari && A.slot !== "" ? (j[A.hari] || []).includes(+A.slot)
+      : A.hari ? (j[A.hari] || []).length > 0
+      : CONFIG.HARI.some(h => (j[h] || []).includes(+A.slot));
+    return (!q || [b.nama, b.domisili, b.kodepos, b.wa, b.kampus, b.jurusan, x.c.id].join(" ").toLowerCase().includes(q)) && (!A.f || x.s.st === A.f) && cocokJadwal;
+  });
+  const key = { akhir: x => x.s.akhir ?? -1 + x.s.kuis / 1000, kuis: x => x.s.kuis, bac: x => x.s.bac ?? -1, baru: x => x.c.waktuKirim, jam: x => jamPerMinggu(x.c.biodata.jadwal) }[A.urutan];
+  rows.sort((a, b) => key(b) - key(a));
+  app.innerHTML = `
+  <div class="row between" style="margin-bottom:14px">
+    <h1 style="margin:0">Kandidat guru ngaji</h1>
+    <div class="row">
+      ${CONFIG.SCRIPT_URL ? `<button class="btn sm" onclick="muatSheet()">↻ Muat dari Google Sheet</button>` : ""}
+      <label class="btn sec sm" style="cursor:pointer">Impor file hasil<input type="file" accept=".json,application/json" multiple class="hide" onchange="imporFile(this.files)"></label>
+      <button class="btn sec sm" onclick="eksporCSV()">Ekspor CSV</button>
+      <button class="btn sec sm" onclick="A.view='bacaan';renderAdmin()">Daftar bacaan</button>
+      <button class="btn sec sm" onclick="A.view='panduan';A.kembali=null;renderAdmin()">Panduan penilai</button>
+      <button class="btn ghost sm" onclick="keluar()">Keluar</button>
+    </div>
+  </div>
+  <div id="amsg"></div>
+  <div class="stats">
+    <div class="stat"><b>${all.length}</b><span>Kandidat masuk</span></div>
+    <div class="stat"><b style="color:var(--amber)">${perlu.length}</b><span>Perlu didengar (kuis ≥ ${CONFIG.BATAS_KUIS_DINILAI})</span></div>
+    <div class="stat"><b>${dinilai.length}</b><span>Sudah dinilai bacaannya</span></div>
+    <div class="stat"><b>${lolos.length}</b><span>Lolos (akhir ≥ 60, bacaan ≥ ${CONFIG.BATAS_BACAAN_MIN})</span></div>
+  </div>
+  <div class="card" style="padding:16px">
+    <div class="row" style="margin-bottom:12px">
+      <input class="inp" style="flex:1;min-width:200px" placeholder="Cari nama, domisili, kode pos, kampus, WA…" value="${esc(A.q)}" oninput="A.q=this.value;adminListDebounce()">
+      <select class="inp" style="width:auto" onchange="A.f=this.value;renderAdmin()">
+        <option value="">Semua status</option>${["Menunggu penilaian","Sangat direkomendasikan","Direkomendasikan","Dipertimbangkan","Tidak lolos","Tidak lolos kuis"].map(s => `<option ${A.f === s ? "selected" : ""}>${s}</option>`).join("")}
+      </select>
+      <select class="inp" style="width:auto" onchange="A.urutan=this.value;renderAdmin()">
+        ${[["akhir","Urut: nilai akhir"],["kuis","Urut: skor kuis"],["bac","Urut: nilai bacaan"],["jam","Urut: jam tersedia"],["baru","Urut: terbaru"]].map(([v, l]) => `<option value="${v}" ${A.urutan === v ? "selected" : ""}>${l}</option>`).join("")}
+      </select>
+    </div>
+    <div class="row" style="margin-bottom:12px"><span class="small mut">Cari guru yang tersedia:</span>
+      <select class="inp" style="width:auto" onchange="A.hari=this.value;renderAdmin()"><option value="">Semua hari</option>${CONFIG.HARI.map(h => `<option ${A.hari === h ? "selected" : ""}>${h}</option>`).join("")}</select>
+      <select class="inp" style="width:auto" onchange="A.slot=this.value;renderAdmin()"><option value="">Semua jam</option>${CONFIG.SLOT.map((sl, i) => `<option value="${i}" ${A.slot === String(i) ? "selected" : ""}>${sl}</option>`).join("")}</select>
+      ${A.hari || A.slot !== "" ? `<span class="small"><b>${rows.length}</b> guru cocok</span>` : ""}
+    </div>
+    ${rows.length ? `<div class="tblwrap"><table>
+      <thead><tr><th>#</th><th>Nama</th><th>Domisili</th><th class="num">Pengalaman</th><th class="num">Jam/minggu</th><th class="num">Kuis</th><th class="num">Bacaan</th><th class="num">Akhir</th><th>Status</th><th class="num">Pindah tab</th></tr></thead>
+      <tbody>${rows.map((x, i) => `<tr class="click" onclick="bukaDetail('${x.c.id}')">
+        <td class="mut">${i + 1}</td>
+        <td><b>${esc(x.c.biodata.nama)}</b><div class="small mut">${esc(x.c.biodata.jk.split(" ")[0])} · ${esc(x.c.biodata.usia)} th${x.c.biodata.kampus ? ` · ${esc(x.c.biodata.kampus)}` : ""}</div></td>
+        <td>${esc(x.c.biodata.domisili)}${x.c.biodata.kodepos ? `<div class="small mut">${esc(x.c.biodata.kodepos)}</div>` : ""}</td>
+        <td class="num">${esc(x.c.biodata.pengalaman)} th</td>
+        <td class="num">${jamPerMinggu(x.c.biodata.jadwal)}</td>
+        <td class="num"><b>${x.s.kuis}</b></td>
+        <td class="num">${x.s.bac ?? "–"}</td>
+        <td class="num"><b>${x.s.akhir ?? "–"}</b></td>
+        <td><span class="badge ${x.s.cls}">${x.s.st}</span></td>
+        <td class="num ${x.c.kuis.pindahTab > 2 ? "" : "mut"}" style="${x.c.kuis.pindahTab > 2 ? "color:var(--red);font-weight:700" : ""}">${x.c.kuis.pindahTab}</td>
+      </tr>`).join("")}</tbody></table></div>`
+      : `<p class="mut center" style="padding:30px 0">${all.length ? "Tidak ada kandidat yang cocok dengan filter." : CONFIG.SCRIPT_URL ? "Belum ada data. Tekan “Muat dari Google Sheet”." : "Belum ada data. Tekan “Impor file hasil” lalu pilih file .json yang dikirim kandidat (bisa banyak sekaligus)."}</p>`}
+  </div>`;
+  const s = app.querySelector("input.inp"); if (A._focus) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); A._focus = false; }
+}
+let _deb; function adminListDebounce() { clearTimeout(_deb); _deb = setTimeout(() => { A._focus = true; renderAdmin(); }, 250); }
+function amsg(html, cls = "info") { const el = $("#amsg"); if (el) el.innerHTML = html ? `<div class="notice ${cls}">${html}</div>` : ""; }
+
+async function imporFile(files) {
+  let ok = 0, gagal = [];
+  for (const f of files) {
+    try {
+      const h = JSON.parse(await f.text());
+      if (!h.id || !h.biodata || !h.kuis) throw new Error("bukan file hasil tes");
+      for (let i = 0; i < (h.audio || []).length; i++) if (h.audio[i].data) await idb.put(`${h.id}_${i}`, { mime: h.audio[i].mime, data: h.audio[i].data });
+      const lama = A.data.cands[h.id];
+      A.data.cands[h.id] = { id: h.id, waktuKirim: h.waktuKirim, biodata: h.biodata, kuis: h.kuis, audio: (h.audio || []).map(a => ({ judul: a.judul, kel: a.kel, s: a.s, a: a.a, b: a.b, nama: a.nama, mime: a.mime, durasi: a.durasi, ulang: a.ulang })), sumber: "file", penilaian: lama?.penilaian || null };
+      ok++;
+    } catch (e) { gagal.push(f.name); }
+  }
+  saveA(); renderAdmin();
+  amsg(`${ok} file berhasil diimpor.${gagal.length ? ` Gagal: ${gagal.map(esc).join(", ")}` : ""}`, gagal.length ? "warn" : "info");
+}
+async function muatSheet() {
+  amsg("Memuat data dari Google Sheet…");
+  try {
+    const r = await (await fetch(`${CONFIG.SCRIPT_URL}?action=list&key=${encodeURIComponent(A.pin)}`)).json();
+    if (!r.ok) throw new Error(r.error || "gagal");
+    r.rows.forEach(c => {
+      const lama = A.data.cands[c.id];
+      A.data.cands[c.id] = { ...c, sumber: "sheet", penilaian: c.penilaian || lama?.penilaian || null };
+    });
+    saveA(); renderAdmin(); amsg(`${r.rows.length} kandidat dimuat dari Google Sheet.`);
+  } catch (e) { amsg("Gagal memuat: " + esc(e.message || e), "bad"); }
+}
+
+function bukaDetail(id) {
+  A.sel = id; A.view = "detail"; A.tampilKuis = false;
+  const d = JSON.parse(JSON.stringify(A.data.cands[id].penilaian || { rubrik: {}, catatan: "", penilai: localStorage.getItem("tq_penilai") || "" }));
+  d.rubrik = d.rubrik || {}; d.hitung = d.hitung || {};
+  RUBRIK.filter(r => r.hitung).forEach(r => { d.hitung[r.k] = d.hitung[r.k] || { r: 0, b: 0 }; if (d.rubrik[r.k] === undefined) d.rubrik[r.k] = poinKeSkor(d.hitung[r.k].r + 3 * d.hitung[r.k].b); });
+  A.draft = d; renderAdmin(); window.scrollTo(0, 0);
+}
+function tutupDetail() { A.view = "list"; A.sel = null; renderAdmin(); }
+
+function adminDetail() {
+  const c = A.data.cands[A.sel], b = c.biodata, h = hitungKuis(c.kuis), s = statusOf(c);
+  const ids = Object.keys(A.data.cands), pos = ids.indexOf(c.id);
+  const lihatKuis = A.tampilKuis || c.penilaian || h.skor < CONFIG.BATAS_KUIS_DINILAI;
+  app.innerHTML = `
+  <div class="row between" style="margin-bottom:14px">
+    <button class="btn ghost" onclick="tutupDetail()">← Daftar kandidat</button>
+    <div class="row"><button class="btn ghost sm" ${pos <= 0 ? "disabled" : ""} onclick="bukaDetail('${ids[pos - 1]}')">← Sebelumnya</button><span class="badge ${s.cls}" id="stbadge" style="font-size:14px">${s.st}</span><button class="btn ghost sm" ${pos >= ids.length - 1 ? "disabled" : ""} onclick="bukaDetail('${ids[pos + 1]}')">Berikutnya →</button></div>
+  </div>
+  <h1 style="margin:0 0 12px">${esc(b.nama)} <span class="small mut" style="font-weight:500">· ${esc(b.domisili)}</span></h1>
+  <div class="twocol">
+    <div class="card" id="rubrikbox"></div>
+    <div class="sticky audiocol">
+      <div class="card">
+        <h2>Rekaman bacaan</h2>
+        ${h.skor < CONFIG.BATAS_KUIS_DINILAI ? `<div class="notice warn small">Skor kuis di bawah ${CONFIG.BATAS_KUIS_DINILAI}, jadi kandidat tidak lolos. Rekaman tidak perlu didengar.</div>` : ""}
+        <div id="audios">${(c.audio || []).map((a, i) => { const f = a.s ? fokusOf(a) : ""; return `<div style="margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)"><div class="row between"><b class="small">${i + 1}. ${esc(a.judul)}</b>${a.kel ? `<span class="kel">${esc(a.kel)}</span>` : ""}</div><span class="small mut">${mmss(a.durasi || 0)}${a.ulang ? ` · direkam ulang ${a.ulang}x` : ""}</span>${f ? `<div class="small" style="margin-top:4px">Fokus penilaian: <b style="font-family:'Plus Jakarta Sans','Scheherazade New',sans-serif;font-size:15px">${esc(f)}</b></div>` : ""}<div id="ap${i}" class="small mut">Memuat audio…</div>${a.s ? `<details><summary class="small" style="cursor:pointer;margin-top:6px" onclick="tampilTeksAdmin(${i},${a.s},${a.a},${a.b})">Lihat teks ayat</summary><div id="tx${i}" class="small mut">Memuat…</div></details>` : ""}</div>`; }).join("") || `<p class="mut">Tidak ada rekaman.</p>`}</div>
+      </div>
+    </div>
+  </div>
+  <div class="twocol">
+    <div class="card">
+      <div class="row between"><h2 style="margin:0">Hasil kuis tajwid</h2>${lihatKuis ? `<div class="score-big" style="font-size:40px">${h.skor}</div>` : ""}</div>
+      ${lihatKuis ? `
+      <p class="mut small">${h.benar}/${h.jumlah} benar · durasi ${mmss(c.kuis.durasi)}${c.kuis.waktuHabis ? " · waktu habis" : ""} · pindah tab <b style="color:${c.kuis.pindahTab > 2 ? "var(--red)" : "inherit"}">${c.kuis.pindahTab}x</b></p>
+      ${c.kuis.skor !== undefined && Math.abs(c.kuis.skor - h.skor) > 0.1 ? `<div class="notice bad small">Skor di file (${c.kuis.skor}) berbeda dengan hitungan ulang (${h.skor}). Kemungkinan file diubah. Yang dipakai: hitungan ulang.</div>` : ""}
+      <div class="lvl">${LEVEL.filter(l => h.perLevel[l]).map(l => `<div><b>${h.perLevel[l].b}/${h.perLevel[l].n}</b>${l}</div>`).join("")}</div>
+      ${Object.entries(h.perTopik).sort((a, b) => a[1].b / a[1].n - b[1].b / b[1].n).map(([t, v]) => { const p = v.b / v.n * 100; return `<div class="bar"><span>${esc(t)}</span><div class="track"><div class="${p < 50 ? "lo" : p < 75 ? "md" : ""}" style="width:${p}%"></div></div><span class="num">${v.b}/${v.n}</span></div>`; }).join("")}
+      ${h.salah.length ? `<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Lihat ${h.salah.length} jawaban salah/kosong</summary><ol class="wrongs">${h.salah.map(w => { const q = BANK_MAP[w.id]; return `<li><span class="small mut">[${q.lv}]</span> ${esc(q.q)} ${q.ar ? `<span class="ar">${esc(q.ar)}</span>` : ""}<br><span style="color:var(--red)">✗ ${w.pilih === undefined ? "(tidak dijawab)" : esc(q.o[w.pilih])}</span> · <span style="color:var(--ok)">✓ ${esc(q.o[q.a])}</span></li>`; }).join("")}</ol></details>` : ""}`
+      : `<div class="hidekuis"><p class="small">Skor kuis <b>disembunyikan sampai bacaan selesai dinilai</b>, supaya penilai tidak terpengaruh.</p><button class="btn sec sm" onclick="A.tampilKuis=true;renderAdmin()">Tampilkan sekarang</button></div>`}
+    </div>
+    <div class="card">
+      <h2>Data kandidat</h2>
+      <p class="mut small">ID ${esc(c.id)} · dikirim ${fmtTgl(c.waktuKirim)}</p>
+      <dl class="kv">
+        <dt>Jenis kelamin</dt><dd>${esc(b.jk)}</dd>
+        <dt>Usia</dt><dd>${esc(b.usia)} tahun</dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/${esc(String(b.wa).replace(/^0/, "62").replace(/\D/g, ""))}" target="_blank" rel="noopener">${esc(b.wa)}</a></dd>
+        ${b.email ? `<dt>Email</dt><dd>${esc(b.email)}</dd>` : ""}
+        <dt>Domisili</dt><dd>${esc(b.domisili)}</dd>
+        <dt>Kode pos</dt><dd>${esc(b.kodepos || "–")}</dd>
+        <dt>Pendidikan</dt><dd>${esc(b.statusPend || "")}${b.statusPend ? " · " : ""}${esc(b.pendidikan)}</dd>
+        ${b.kampus ? `<dt>${b.statusPend === "Sedang kuliah" ? "Kampus saat ini" : "Kampus / sekolah"}</dt><dd>${esc(b.kampus)}${b.jurusan ? ` — ${esc(b.jurusan)}` : ""}</dd>` : ""}
+        ${b.tahun ? `<dt>${b.statusPend === "Sedang kuliah" ? "Semester" : "Tahun lulus"}</dt><dd>${esc(b.tahun)}</dd>` : ""}
+        ${b.pesantren ? `<dt>Pesantren / tahfidz</dt><dd>${esc(b.pesantren)}</dd>` : ""}
+        <dt>Kendaraan</dt><dd>${esc(b.kendaraan || "–")}</dd>
+        <dt>Pengalaman mengajar</dt><dd>${esc(b.pengalaman)} tahun</dd>
+        <dt>Metode</dt><dd>${esc((b.metode || []).join(", "))}</dd>
+        <dt>Hafalan</dt><dd>${b.hafalan ? esc(b.hafalan) + " juz" : "–"}</dd>
+        <dt>Syahadah</dt><dd>${esc(b.syahadah || "–")}</dd>
+        <dt>Mengajar privat</dt><dd>${esc(b.privat)}</dd>
+        <dt>Ketersediaan</dt><dd>${jamPerMinggu(b.jadwal)} jam/minggu</dd>
+      </dl>
+      <div style="margin-top:12px">${b.jadwal ? jadwalRO(b.jadwal) : `<p class="small mut">Tidak ada data jadwal.</p>`}</div>
+    </div>
+  </div>`;
+  gambarRubrik();
+  muatAudio(c);
+}
+function gambarRubrik() {
+  const box = $("#rubrikbox"); if (!box) return;
+  const c = A.data.cands[A.sel], d = A.draft, nb = nilaiBacaan(d.rubrik), kuis = hitungKuis(c.kuis).skor;
+  const akhir = nb !== null ? Math.round((kuis * CONFIG.BOBOT_KUIS + nb * CONFIG.BOBOT_BACAAN) / (CONFIG.BOBOT_KUIS + CONFIG.BOBOT_BACAAN) * 10) / 10 : null;
+  box.innerHTML = `
+    <div class="row between"><h2 style="margin:0">Penilaian bacaan</h2><div><span class="score-big" style="font-size:34px">${nb ?? "–"}</span><span class="mut">/100</span></div></div>
+    <p class="small mut" style="margin-top:6px">Sambil mendengarkan <b>ketiga rekaman</b>, ketuk <b>+1</b> setiap menemukan kesalahan. Skor terisi otomatis: <b>poin = ringan + 3 × berat</b>. <a href="#" onclick="A.view='panduan';A.kembali=A.sel;renderAdmin();return false">Baca panduan penilai</a></p>
+    ${RUBRIK.map(r => {
+      const v = d.rubrik[r.k];
+      if (r.hitung) {
+        const hc = d.hitung[r.k], poin = hc.r + 3 * hc.b, saran = poinKeSkor(poin);
+        return `<div class="rub"><div class="hd"><b>${r.n}</b><span>bobot ${r.b}</span></div>
+          <div class="cnt">
+            <div class="ct"><span><b class="tt">Ringan</b> · ${esc(r.ringan)}</span><div class="stp"><button class="mn" onclick="hitungKes('${r.k}','r',-1)">−</button><span class="nn">${hc.r}</span><button class="pl" onclick="hitungKes('${r.k}','r',1)">+1 ringan</button></div></div>
+            <div class="ct berat"><span><b class="tt">Berat</b> · ${esc(r.berat)}</span><div class="stp"><button class="mn" onclick="hitungKes('${r.k}','b',-1)">−</button><span class="nn">${hc.b}</span><button class="pl" onclick="hitungKes('${r.k}','b',1)">+1 berat</button></div></div>
+          </div>
+          <div class="saran">Poin <b>${poin}</b> → skor saran <b>${saran}</b>${v !== saran ? ` · <span style="color:var(--amber)">diubah manual ke ${v}</span>` : ""}</div>
+          <div class="scale">${[1, 2, 3, 4, 5].map(n => `<button class="${v === n ? "on" : ""}" onclick="setSkor('${r.k}',${n})"><b>${n}</b>${RENTANG[n]}</button>`).join("")}</div></div>`;
+      }
+      return `<div class="rub"><div class="hd"><b>${r.n}</b><span>bobot ${r.b}</span></div><p>Pilih salah satu.</p>
+        <div class="scale ${r.pilih.length === 3 ? "s3" : ""}">${r.pilih.map(([n, l]) => `<button class="${v === n ? "on" : ""}" onclick="setSkor('${r.k}',${n})"><b>${n}</b>${l}</button>`).join("")}</div></div>`;
+    }).join("")}
+    <div class="field" style="margin-top:10px"><label>Catatan penilai</label><textarea class="inp" rows="3" oninput="A.draft.catatan=this.value" placeholder="cth. ع sering jadi ء, mad wajib kadang 2 harakat">${esc(d.catatan)}</textarea></div>
+    <div class="field" style="margin-top:10px"><label>Nama penilai</label><input class="inp" value="${esc(d.penilai)}" oninput="A.draft.penilai=this.value"></div>
+    ${nb === null ? `<div class="notice warn small" style="margin-top:12px">Pilih skor <b>Bacaan gharib</b> dan <b>Suara & tartil</b> untuk menyelesaikan penilaian.</div>`
+      : `<div class="notice info" style="margin-top:12px">Nilai akhir: <b>${akhir}</b> (${CONFIG.BOBOT_KUIS}% kuis + ${CONFIG.BOBOT_BACAAN}% bacaan)${nb < CONFIG.BATAS_BACAAN_MIN ? ` · <b>bacaan di bawah ${CONFIG.BATAS_BACAAN_MIN}, tidak lolos</b>` : ""}</div>`}
+    <div class="row end" style="margin-top:14px"><button class="btn" id="bsimpan" ${nb === null ? "disabled" : ""} onclick="simpanNilai()">Simpan penilaian</button></div>
+    <div id="smsg" class="small" style="margin-top:8px"></div>`;
+}
+function hitungKes(k, jenis, d) {
+  const hc = A.draft.hitung[k]; hc[jenis] = Math.max(0, hc[jenis] + d);
+  A.draft.rubrik[k] = poinKeSkor(hc.r + 3 * hc.b);
+  gambarRubrik();
+}
+function setSkor(k, v) { A.draft.rubrik[k] = v; gambarRubrik(); }
+function adminPanduan() {
+  app.innerHTML = `
+  <div class="row between" style="margin-bottom:14px"><button class="btn ghost" onclick="A.view=A.kembali?'detail':'list';A.sel=A.kembali||A.sel;A.kembali=null;renderAdmin()">← Kembali</button></div>
+  <div class="card guide" style="max-width:860px">
+    <h1>Panduan penilai bacaan</h1>
+    <p class="mut">Tujuannya: dua penilai yang mendengarkan rekaman yang sama sampai pada nilai yang hampir sama. Caranya dengan <b>menghitung kesalahan</b>, bukan mengandalkan perasaan.</p>
+    <h3>Langkah menilai satu kandidat (sekitar 6–8 menit)</h3>
+    <ol>
+      <li>Dengarkan ketiga rekaman satu kali sampai selesai <b>tanpa menilai</b>, untuk mendapat gambaran umum.</li>
+      <li>Putar lagi dari awal. Setiap menemukan kesalahan, ketuk <b>+1 ringan</b> atau <b>+1 berat</b> di aspek yang sesuai. Boleh berhenti dan memutar ulang bagian yang ragu.</li>
+      <li>Satu kesalahan dicatat di satu aspek saja, yaitu aspek yang paling sesuai.</li>
+      <li>Pilih skor <b>Bacaan gharib</b> dari rekaman ke-3. Fokus bacaannya tertulis di samping rekaman.</li>
+      <li>Pilih skor <b>Suara & tartil</b> dari kesan keseluruhan.</li>
+      <li>Tulis catatan singkat (kesalahan yang paling menonjol), isi nama penilai, lalu <b>Simpan</b>.</li>
+    </ol>
+    <h3>Ringan atau berat?</h3>
+    <ul>
+      <li><b>Berat (lahn jali):</b> kesalahan yang mengubah huruf, harakat, atau makna. Contoh: ⁦ع dibaca ء⁩, ⁦ح dibaca ه⁩, fathah dibaca kasrah, mad thabi'i dibaca pendek, ikhfa dibaca jelas.</li>
+      <li><b>Ringan (lahn khafi):</b> bacaan kurang sempurna tapi huruf dan maknanya tidak berubah. Contoh: dengung kurang panjang, tebal-tipis kurang pas, mad 'aridh tidak konsisten.</li>
+      <li>Kalau ragu, pilih <b>ringan</b>.</li>
+      <li>Kesalahan yang sama dan <b>langsung dibetulkan sendiri</b> oleh kandidat dihitung ringan.</li>
+      <li>Kesalahan yang <b>berulang</b> pada kata yang berbeda dihitung setiap kali muncul.</li>
+    </ul>
+    <h3>Cara skor dihitung</h3>
+    <table style="max-width:420px"><tr><th>Poin (ringan + 3 × berat)</th><th>Skor</th></tr>
+      ${[5, 4, 3, 2, 1].map(n => `<tr><td>${RENTANG[n]}</td><td><b>${n}</b></td></tr>`).join("")}</table>
+    <p class="small mut">Contoh: 2 kesalahan ringan + 1 kesalahan berat = 2 + 3 = 5 poin, jadi skornya 3. Penilai boleh mengubah skor saran, tapi sebaiknya hanya jika ada alasan kuat. Tulis alasannya di catatan.</p>
+    <h3>Supaya antar-penilai seragam</h3>
+    <ul>
+      <li><b>Sebelum mulai:</b> dua penilai menilai 5 kandidat yang sama secara terpisah, lalu bandingkan. Kalau selisih nilai bacaan lebih dari 10, diskusikan kesalahan mana yang dihitung berbeda, sepakati, baru lanjut menilai sendiri-sendiri.</li>
+      <li>Skor kuis disembunyikan sampai bacaan dinilai, supaya penilai tidak terpengaruh.</li>
+      <li>Nilai dalam kondisi tenang dan pakai earphone. Jangan menilai lebih dari 15–20 kandidat sekaligus; istirahat dulu supaya tetap teliti.</li>
+      <li>Kandidat dengan skor kuis di bawah ${CONFIG.BATAS_KUIS_DINILAI} tidak perlu didengar.</li>
+    </ul>
+    <h3>Batas kelulusan</h3>
+    <ul>
+      <li>Skor kuis minimal <b>${CONFIG.BATAS_KUIS_DINILAI}</b> dan nilai bacaan minimal <b>${CONFIG.BATAS_BACAAN_MIN}</b>.</li>
+      <li>Nilai akhir = ${CONFIG.BOBOT_KUIS}% kuis + ${CONFIG.BOBOT_BACAAN}% bacaan: 80 ke atas <b>Sangat direkomendasikan</b> · 70–79 <b>Direkomendasikan</b> · 60–69 <b>Dipertimbangkan</b> · di bawah 60 <b>Tidak lolos</b>.</li>
+    </ul>
+  </div>`;
+}
+const _audioUrl = {};
+async function muatAudio(c) {
+  for (let i = 0; i < (c.audio || []).length; i++) {
+    const el = $("#ap" + i); if (!el) continue;
+    const k = `${c.id}_${i}`;
+    try {
+      if (!_audioUrl[k]) {
+        let rec = await idb.get(k);
+        if (!rec && c.audio[i].driveId && CONFIG.SCRIPT_URL) {
+          const r = await (await fetch(`${CONFIG.SCRIPT_URL}?action=audio&id=${encodeURIComponent(c.audio[i].driveId)}&key=${encodeURIComponent(A.pin)}`)).json();
+          if (!r.ok) throw new Error(r.error);
+          rec = { mime: r.mime, data: r.data }; await idb.put(k, rec);
+        }
+        if (!rec) throw new Error("File audio tidak ditemukan. Impor ulang file hasil kandidat ini.");
+        _audioUrl[k] = URL.createObjectURL(b64ToBlob(rec.data, rec.mime));
+      }
+      const cur = $("#ap" + i); if (cur) cur.innerHTML = `<audio controls preload="metadata" src="${_audioUrl[k]}"></audio>`;
+    } catch (e) { const cur = $("#ap" + i); if (cur) cur.innerHTML = `<span style="color:var(--red)">${esc(e.message || e)}</span>`; }
+  }
+}
+async function tampilTeksAdmin(i, s, a, b) {
+  const el = $("#tx" + i); if (!el || el.dataset.ok) return;
+  const t = await ambilAyat({ s, a, b });
+  if (t) { el.dataset.ok = 1; el.className = ""; el.innerHTML = `<div class="mushaf" style="--fs:26px">${mushafHTML(t)}</div>`; }
+  else el.textContent = "Teks gagal dimuat. Periksa koneksi internet.";
+}
+function adminBacaan() {
+  app.innerHTML = `
+  <div class="row between" style="margin-bottom:14px"><button class="btn ghost" onclick="A.view='list';renderAdmin()">← Daftar kandidat</button></div>
+  <div class="card"><h1>Daftar bacaan rekaman</h1>
+    <p class="mut">Setiap kandidat mendapat 1 bacaan acak dari tiap kelompok. Teks diambil dari Mushaf Standar Indonesia (Kemenag). Halaman ini untuk diperiksa ustadz sebelum tes dibuka. Untuk mengubah daftar, edit <b>BACAAN_KELOMPOK</b> di bagian atas file.</p>
+    <div class="fsbtn"><button onclick="ubahFs(-3)">A−</button><button onclick="ubahFs(3)">A+</button></div>
+  </div>
+  ${CONFIG.BACAAN_KELOMPOK.map((k, ki) => `<div class="card"><h2>Kelompok ${String.fromCharCode(65 + ki)}: ${esc(k.nama)}</h2>
+    ${k.pilihan.map((p, pi) => `<div style="margin-bottom:18px"><div class="row between"><b>${esc(judulBacaan(p))}</b>${p.fokus ? `<span class="small">Fokus: <b style="font-family:'Plus Jakarta Sans','Scheherazade New',sans-serif;font-size:15px">${esc(p.fokus)}</b></span>` : ""}</div><div id="bc${ki}_${pi}" class="small mut">Memuat teks…</div></div>`).join("")}
+  </div>`).join("")}`;
+  document.documentElement.style.setProperty("--fs", (S.fs || 30) + "px");
+  CONFIG.BACAAN_KELOMPOK.forEach((k, ki) => k.pilihan.forEach(async (p, pi) => {
+    const t = await ambilAyat(p), el = $(`#bc${ki}_${pi}`);
+    if (el) { el.className = ""; el.innerHTML = t ? `<div class="mushaf">${mushafHTML(t)}</div>` : `<span style="color:var(--red)">Gagal memuat teks.</span>`; }
+  }));
+}
+async function simpanNilai() {
+  const c = A.data.cands[A.sel], d = A.draft;
+  d.waktu = Date.now(); d.nilaiBacaan = nilaiBacaan(d.rubrik);
+  if (d.penilai) localStorage.setItem("tq_penilai", d.penilai);
+  c.penilaian = JSON.parse(JSON.stringify(d)); saveA();
+  const s = statusOf(c);
+  const m = $("#smsg");
+  if (CONFIG.SCRIPT_URL && c.sumber === "sheet") {
+    $("#bsimpan").disabled = true; m.textContent = "Menyimpan ke Google Sheet…";
+    try {
+      const r = await (await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "score", key: A.pin, id: c.id, penilaian: c.penilaian, nilaiAkhir: s.akhir, status: s.st }) })).json();
+      if (!r.ok) throw new Error(r.error);
+      m.innerHTML = `<span style="color:var(--ok)">✓ Tersimpan di perangkat ini dan Google Sheet.</span>`;
+    } catch (e) { m.innerHTML = `<span style="color:var(--red)">Tersimpan di perangkat ini, tetapi gagal ke Google Sheet: ${esc(e.message || e)}</span>`; }
+    $("#bsimpan").disabled = false;
+  } else m.innerHTML = `<span style="color:var(--ok)">✓ Tersimpan di perangkat ini. Gunakan “Ekspor CSV” untuk rekap.</span>`;
+  const bd = $("#stbadge"); if (bd) { bd.className = "badge " + s.cls; bd.textContent = s.st; }
+}
+function eksporCSV() {
+  const head = ["ID","Waktu Kirim","Nama","Jenis Kelamin","Usia","WhatsApp","Email","Domisili","Kode Pos","Status Pendidikan","Jenjang","Kampus/Sekolah","Jurusan","Semester/Tahun Lulus","Pesantren/Tahfidz","Kendaraan","Pengalaman (th)","Metode","Hafalan (juz)","Syahadah","Mengajar Privat","Jam/Minggu","Jadwal Ketersediaan","Skor Kuis","Benar","Jumlah Soal","Dasar","Menengah","Lanjut","Pindah Tab","Bacaan",...RUBRIK.map(r => "Rubrik " + r.n),"Nilai Bacaan","Nilai Akhir","Status","Penilai","Catatan"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = Object.values(A.data.cands).map(c => {
+    const b = c.biodata, h = hitungKuis(c.kuis), s = statusOf(c), p = c.penilaian || {};
+    return [c.id, fmtTgl(c.waktuKirim), b.nama, b.jk, b.usia, b.wa, b.email, b.domisili, b.kodepos, b.statusPend, b.pendidikan, b.kampus, b.jurusan, b.tahun, b.pesantren, b.kendaraan, b.pengalaman, (b.metode || []).join(", "), b.hafalan, b.syahadah, b.privat, jamPerMinggu(b.jadwal), ringkasJadwal(b.jadwal), h.skor, h.benar, h.jumlah, ...LEVEL.map(l => h.perLevel[l] ? h.perLevel[l].b + "/" + h.perLevel[l].n : ""), c.kuis.pindahTab, (c.audio || []).map(a => a.judul).join(" | "), ...RUBRIK.map(r => p.rubrik?.[r.k] ?? ""), s.bac ?? "", s.akhir ?? "", s.st, p.penilai, p.catatan].map(q).join(",");
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + [head.map(q).join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = `Rekap_Seleksi_Guru_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
